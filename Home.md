@@ -6,7 +6,7 @@ The issue though, compared to humans, is when one human requests another, we ver
 Instead, we usually ask a question back.
 For example, if I ask you for a film recommendation, if you know me well, you would think: "Chris loves Marvel, and I know there's been a recent film released" - so you would ask: "Have you seen the latest Ant-Man?"
 
-Alternatively, if you didn't know me well, you would ask things such as: "what genre of films do you like?"
+Alternatively, if you didn't know me well, you would ask things such as: "What genre of films do you like?"
 
 We believe knowledge graphs are the solution to the above issue; to understand the user's current profile and ask questions based on missing context needed to solve their issue.
 It can then also store conversations, context and new information as time goes on - always remaining contextually updated.
@@ -18,5 +18,6 @@ Most excitingly they also:
 2. Make great recommendation models - graphs could even start to predict what you want to do next!
 
 Roadmap
-[SequenceDiagram](SequenceDiagram.png)
+![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png)
+![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/images/ArchitectureOverview.png)
 
