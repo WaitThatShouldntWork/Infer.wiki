@@ -97,7 +97,7 @@ Used to remember appointments, dates or events that are due to happen in the fut
 
 More to come!
 
-# Out of data diagrams:
+# Out of date diagrams:
 # Sequencing
 ![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
 
