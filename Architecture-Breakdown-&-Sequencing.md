@@ -18,8 +18,12 @@ When a new conversation starts, a copy of the episodic/semantic graph is made to
 Stores:
 Workspace, Tasks, and current conversation chain.
 
-#### Long-term (Episodic & Prospective)
+#### Long-term (Episodic & Semantic)
 Episodic memory is needed to recall past events – recent or distant. You use episodic memory when you remember personal experiences, such as what you had for lunch or when you attended a family gathering.
+Semantic Memory is needed to recall facts.
+
+#### Prospective
+Used to remember appointments, dates or events that are due to happen in the future.
 
 #### Long-term processing 
 We take inspiration from how the brain stores events using 'Sparse Representation':
@@ -27,6 +31,17 @@ We take inspiration from how the brain stores events using 'Sparse Representatio
 In the brain, individual memories are represented by small sets of neurons in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
 Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection. How this functions exactly is yet to be worked out.
 
-#### 
+#### Long-term memory ontology
+##### Labels & nodes
+##### Node properties
+* Content
+* ContentSource
+* LastSourced 
+
+##### Relationship properties
+
+
+
+
 
 More to come!
