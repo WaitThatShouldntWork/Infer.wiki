@@ -1,10 +1,3 @@
-# Sequencing
-![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
-
-
-# Architecture Breakdown
-![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureOverview.png)
-
 ## Agents
 
 ### Orchestration Agents
@@ -102,7 +95,11 @@ Used to remember appointments, dates or events that are due to happen in the fut
 ##### Relationship properties
 
 
-
-
-
 More to come!
+
+# Out of data diagrams:
+# Sequencing
+![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
+
+# Architecture Breakdown
+![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureOverview.png)
