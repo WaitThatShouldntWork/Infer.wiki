@@ -24,7 +24,7 @@ The process loops:
 
 - **Evaluate and Execute:** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
-####PlannerAgent
+#### PlannerAgent
 The PlannerAgent, inspired by the prefrontal cortex is involved in planning and project management, with a focus on achieving set goals. It keeps checking that it's achieved the criteria for the goals set by the user.
 
 The process loops:
