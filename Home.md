@@ -16,8 +16,3 @@ Graphs are great at this sort of task. They infer fast and they carry deep conte
 Most excitingly they also:
 1. Act as super-vector stores with Neo4j's cypher language, providing better performance vs cosine similarity methods.
 2. Make great recommendation models - graphs could even start to predict what you want to do next!
-
-## Roadmap
-![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
-![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureOverview.png)
-More to come!
