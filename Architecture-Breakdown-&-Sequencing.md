@@ -28,13 +28,13 @@ The PlannerAgent is involved in planning and project management, with a focus on
 NextBestQuestionFunction
 Uses an inference engine (yet to be decided, could be as simple as an property check) that checks for the goal and decides what information it needed before being able to provide recommendations, options, advice or carry out a task.
 
-WorkingMemoryAgent:
+#### WorkingMemoryAgent:
 The WorkingMemory Agent writes to the working memory:
 - conversation context, 
 - new web search information
 - new user information 
 
-LongTermMemorySynthesiserAgent (LTMSA):
+#### LongTermMemorySynthesiserAgent (LTMSA):
 We take inspiration from how the brain stores events using 'Sparse Representation': Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
 Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection. How this functions exactly is yet to be worked out.
 
@@ -51,10 +51,6 @@ DeveloperAgent: This agent seems to be focused on development-related tasks, inc
 ResearcherAgent: This agent is equipped for conducting web research, scraping text, and handling file operations (reading and writing files, reading directories).
 
 SynthesizerAgent: The SynthesizerAgent is focused on synthesizing or combining information, supported by file reading and writing capabilities.
-
-
-
-## Tools
 
 ## Neo4j 
 
