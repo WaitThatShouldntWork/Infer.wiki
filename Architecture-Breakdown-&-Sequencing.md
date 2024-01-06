@@ -24,37 +24,18 @@ The process loops:
 
 - **Evaluate and Execute:** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
-Does the user have clear goals that relate to the question in mind?
-Do i need any further context to answer this question?
-If I'm missing any context:
-
-1) check the conversation history summary In the data store: {Example cypher}
-
-2) is a goal required to be set to answer the question?
-
-2.5) Pull the missing information:
-{example cypher - check "chris booth with "null?"}
-
-3) If I have a list of questions: add questions to task list
-
-4) Tell the user how many questions you need to ask for a complete picture.
-
-4.5) ask each question one by one.
-
-5) add the user response into datastore. {example cypher}
-
-Do I need a reliable source of truth to answer this question?
-If so: use the Text to cypher to query the data store.
-
-6) Collect customer profile and create a txt file with their personalised recommendations
-
-
-
 ####PlannerAgent
-The PlannerAgent is involved in planning and project management, with a focus on achieving set goals. It keeps check that it's achieved the criteria for the goals set by the user.
+The PlannerAgent, inspired by the prefrontal cortex is involved in planning and project management, with a focus on achieving set goals. It keeps checking that it's achieved the criteria for the goals set by the user.
 
-NextBestQuestionFunction
-Uses an inference engine (yet to be decided, could be as simple as an property check) that checks for the goal and decides what information it needed before being able to provide recommendations, options, advice or carry out a task.
+The process loops:
+- **GoalRequired** Is a goal required to be set to answer the question and if so 
+- **GoalCheck**Does the user have clear goals that relate to the question in mind?
+- **ContextCheck** Do I need any further context to answer this question?
+- **IfContextMissing** Call WorkingMemoryAgent and pull data missing - push to MasterAgent
+- **IfNotContextMissing** Either carry out the task with TaskAgent or Call WorkingMemoryAgent and pull appropriate guidance or information
+
+QuestionGeneratorAgent
+Calls the NextBestQuestion function in Neo4j which infers on missing information needed from the graph and generates a list of questions to be answered. Pushes quantity to the front end and also tells the user how many questions need to be asked.
 
 #### WorkingMemoryAgent:
 The WorkingMemory Agent writes to the working memory:
@@ -89,6 +70,8 @@ Coming soon
 
 #### Recommendation engine
 
+#### NextBestQuestion
+Uses an inference engine (yet to be decided, could be as simple as a property check) that checks for the goal and decides what information is needed before being able to provide recommendations, options, advice or carry out a task.
 
 ### Memory Modules
 
