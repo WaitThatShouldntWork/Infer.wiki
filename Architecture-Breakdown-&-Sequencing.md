@@ -54,15 +54,12 @@ SynthesizerAgent: The SynthesizerAgent is focused on synthesizing or combining i
 
 ## Neo4j 
 
-
-
-Inspired by:
+### Data Science
 
 #### Intent prediction
 Coming soon
 
 #### Recommendation engine
-Required: goals
 
 
 ### Memory Modules
