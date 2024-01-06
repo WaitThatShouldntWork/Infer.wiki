@@ -18,10 +18,6 @@ Most excitingly they also:
 2. Make great recommendation models - graphs could even start to predict what you want to do next!
 
 ## Roadmap
-[[https://github.com/WaitThatShouldntWork/InferGPT/tree/main/images/SequenceDiagram.png|alt=SequenceDiagram]]
-[[https://github.com/WaitThatShouldntWork/InferGPT/tree/main/images/ArchitectureOverview.png|alt=ArchitectureOverview]]
-![](https://github.com/WaitThatShouldntWork/InferGPT/tree/main/images/SequenceDiagram.png)
-More to come.
 ![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
 ![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureOverview.png)
-
+More to come!
