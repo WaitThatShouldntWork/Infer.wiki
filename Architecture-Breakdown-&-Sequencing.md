@@ -7,13 +7,62 @@
 
 ## Agents
 
+### Orchestration Agents
+#### MasterAgent
+This agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
+The process loops:
+- Predict Next Step: For each iteration of the execution loop, MasterAgent starts by making an informed prediction about what the best next step should be.
+- Select Best Agent: Based on this prediction, Evo selects a best-fit agent persona.
+- Contextualize Chat History: Based on the prediction from step 1 and the agent persona in step 2, the complete chat history is "contextualized" and only the most relevant messages are used for the final evaluation step.
+- Evaluate and Execute: A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
+
+The predictBestNextStep (method?) Method will take three parameters:
+
+- messages: An array of ChatMessage objects, representing the conversation history.
+- previousAgent: An optional parameter representing the agent that was used in the previous step.
+- terminationStr: An optional string used to signal the termination of the process.
+
+PlannerAgent: The PlannerAgent is involved in planning and project management, with a focus on achieving set goals. It keeps check that it's achieved the criteria for the goals set by the user.
+
+WorkingMemoryAgent:
+The WorkingMemory Agent writes to the working memory conversation context, 
+
+LongTermMemorySynthesiserAgent (LTMSA):
+We take inspiration from how the brain stores events using 'Sparse Representation':
+
+### Task Agents
+
+
+CsvAnalystAgent: This agent is designed to perform various operations on CSV data, such as adding columns, filtering rows, joining by column, ordering columns, sorting by column, summing up column values, and writing files.
+
+DeveloperAgent: This agent seems to be focused on development-related tasks, including reading and writing files, and reading directories. It also has commented-out functions for running Pytest and initializing Poetry, indicating potential capabilities for Python development workflows.
+
+GoalVerifierAgent: This agent is designed to verify goals, likely in the context of task completion or progress tracking. It uses functions for reading files and directories.
+
+ResearcherAgent: This agent is equipped for conducting web research, scraping text, and handling file operations (reading and writing files, reading directories).
+
+SynthesizerAgent: The SynthesizerAgent is focused on synthesizing or combining information, supported by file reading and writing capabilities.
+
+
+
+Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
+Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection. How this functions exactly is yet to be worked out.
+
+We're unsure whether few-shot will be enough to achieve 'cleaning up' the graph after a conversation has ended.
+
 ## Tools
 
 ## Neo4j 
 
-### Data Science Modules
+### Data Science Modules (agents?)
 #### Next best question
+Inspired by:
+
 #### Intent prediction
+Coming soon
+
+#### Recommendation engine
+Required: goals
 
 
 ### Memory Modules
@@ -31,11 +80,7 @@ Semantic Memory is needed to recall facts.
 #### Prospective
 Used to remember appointments, dates or events that are due to happen in the future.
 
-#### Long-term processing 
-We take inspiration from how the brain stores events using 'Sparse Representation':
-
-In the brain, individual memories are represented by small sets of neurons in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
-Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection. How this functions exactly is yet to be worked out.
+#### 
 
 #### Long-term memory ontology
 ##### Labels & nodes
