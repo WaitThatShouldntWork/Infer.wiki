@@ -38,6 +38,8 @@ Our ambition is to represent each key concept or entity in the graph with a limi
 * ContentSource
 * LastSourced 
 
+##### Relationships 
+
 ##### Relationship properties
 
 
