@@ -18,7 +18,7 @@ Most excitingly they also:
 2. Make great recommendation models - graphs could even start to predict what you want to do next!
 
 ## Roadmap
-[[https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png|alt=SequenceDiagram]]
+![[https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png|alt=SequenceDiagram]]
 [[https://github.com/WaitThatShouldntWork/InferGPT/images/ArchitectureOverview.png|alt=ArchitectureOverview]]
 
 More to come.
