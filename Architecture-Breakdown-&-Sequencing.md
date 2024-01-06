@@ -13,7 +13,7 @@
 ### Memory Modules
 
 #### Working
-When a new conversation starts, a copy of the episodic/semantic graph is made to store conversation, tasks etc. It's also used to infer and carry out most functions below. Once the conversation has finished, the conversation and any actions taken are summarised, and the graph is then restructured and formatted to be more suitable and efficient (see [long-term processing](####Long-term processing) for later use if new nodes and relationships have been made. Once processed, it is turned back into long-term memory.
+When a new conversation starts, a copy of the episodic/semantic graph is made to store conversation, tasks etc. It's also used to infer and carry out most functions below. Once the conversation has finished, the conversation and any actions taken are summarised, and the graph is then restructured and formatted to be more suitable and efficient (see [long-term processing](#Long-term processing) for later use if new nodes and relationships have been made. Once processed, it is turned back into long-term memory.
 
 Use to store:
 Workspace, Tasks, and current conversation chain.
