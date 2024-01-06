@@ -19,6 +19,7 @@ Most excitingly they also:
 
 # Roadmap
 ![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png)
+![](https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png)
 ![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/images/ArchitectureOverview.png)
 
 More to come.
