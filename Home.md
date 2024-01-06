@@ -22,4 +22,6 @@ Most excitingly they also:
 [[https://github.com/WaitThatShouldntWork/InferGPT/tree/main/images/ArchitectureOverview.png|alt=ArchitectureOverview]]
 ![](https://github.com/WaitThatShouldntWork/InferGPT/tree/main/images/SequenceDiagram.png)
 More to come.
+![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
+![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureOverview.png)
 
