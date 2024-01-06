@@ -14,13 +14,13 @@ It can then also store conversations, context and new information as time goes o
 ## Why a graph?
 Graphs are great at this sort of task. They infer fast and they carry deep context with their edges.
 Most excitingly they also:
-1. act as super-vector stores with Neo4j's cypher language, providing better performance vs cosine similarity methods.
+1. Act as super-vector stores with Neo4j's cypher language, providing better performance vs cosine similarity methods.
 2. Make great recommendation models - graphs could even start to predict what you want to do next!
 
 # Roadmap
-![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png)
-![](https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png)
-![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/images/ArchitectureOverview.png)
+[[https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png]]
+[[https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png|alt=SequenceDiagram]]
+[[https://github.com/WaitThatShouldntWork/InferGPT/images/ArchitectureOverview.png|alt=ArchitectureOverview]]
 
 More to come.
 
