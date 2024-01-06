@@ -20,7 +20,6 @@ Most excitingly they also:
 ## Roadmap
 [[https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png|alt=SequenceDiagram]]
 [[https://github.com/WaitThatShouldntWork/InferGPT/images/ArchitectureOverview.png|alt=ArchitectureOverview]]
-![](https://docs.github.com/en/communities/documenting-your-project-with-wikis/editing-wiki-content)
 ![](https://github.com/WaitThatShouldntWork/InferGPT/images/SequenceDiagram.png)
 More to come.
 
