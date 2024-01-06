@@ -22,22 +22,31 @@ The predictBestNextStep (method?) Method will take three parameters:
 - previousAgent: An optional parameter representing the agent that was used in the previous step.
 - terminationStr: An optional string used to signal the termination of the process.
 
-PlannerAgent: The PlannerAgent is involved in planning and project management, with a focus on achieving set goals. It keeps check that it's achieved the criteria for the goals set by the user.
+####PlannerAgent
+The PlannerAgent is involved in planning and project management, with a focus on achieving set goals. It keeps check that it's achieved the criteria for the goals set by the user.
+
+NextBestQuestionFunction
+Uses an inference engine (yet to be decided, could be as simple as an property check) that checks for the goal and decides what information it needed before being able to provide recommendations, options, advice or carry out a task.
 
 WorkingMemoryAgent:
-The WorkingMemory Agent writes to the working memory conversation context, 
+The WorkingMemory Agent writes to the working memory:
+- conversation context, 
+- new web search information
+- new user information 
 
 LongTermMemorySynthesiserAgent (LTMSA):
-We take inspiration from how the brain stores events using 'Sparse Representation':
+We take inspiration from how the brain stores events using 'Sparse Representation': Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
+Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection. How this functions exactly is yet to be worked out.
+
+We're unsure whether few-shot will be enough to achieve 'cleaning up' the graph after a conversation has ended.
+
+ProspectiveAgent: Reads and writes to prospective memory for appointments, dates or events that are due to happen in the future.
 
 ### Task Agents
-
 
 CsvAnalystAgent: This agent is designed to perform various operations on CSV data, such as adding columns, filtering rows, joining by column, ordering columns, sorting by column, summing up column values, and writing files.
 
 DeveloperAgent: This agent seems to be focused on development-related tasks, including reading and writing files, and reading directories. It also has commented-out functions for running Pytest and initializing Poetry, indicating potential capabilities for Python development workflows.
-
-GoalVerifierAgent: This agent is designed to verify goals, likely in the context of task completion or progress tracking. It uses functions for reading files and directories.
 
 ResearcherAgent: This agent is equipped for conducting web research, scraping text, and handling file operations (reading and writing files, reading directories).
 
@@ -45,17 +54,12 @@ SynthesizerAgent: The SynthesizerAgent is focused on synthesizing or combining i
 
 
 
-Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
-Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection. How this functions exactly is yet to be worked out.
-
-We're unsure whether few-shot will be enough to achieve 'cleaning up' the graph after a conversation has ended.
-
 ## Tools
 
 ## Neo4j 
 
-### Data Science Modules (agents?)
-#### Next best question
+
+
 Inspired by:
 
 #### Intent prediction
