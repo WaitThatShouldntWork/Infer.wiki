@@ -62,6 +62,7 @@ SynthesizerAgent: The SynthesizerAgent is focused on synthesizing or combining i
 Coming soon
 
 #### Recommendation engine
+Coming Soon
 
 #### NextBestQuestion
 Uses an inference engine (yet to be decided, could be as simple as a property check) that checks for the goal and decides what information is needed before being able to provide recommendations, options, advice or carry out a task.
