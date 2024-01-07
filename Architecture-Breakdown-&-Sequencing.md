@@ -2,7 +2,7 @@
 
 ### Orchestration Agents
 #### MasterAgent
-This agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
+Inspired by the delocalised processing of the human brain: this agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
 
 The process loops:
 - **Predict Next Step:** For each iteration of the execution loop, MasterAgent starts by making an informed prediction about what the best next step should be. The predictBestNextStep method will take three parameters:
