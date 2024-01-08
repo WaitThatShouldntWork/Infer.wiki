@@ -24,17 +24,17 @@ The process loops:
 - **GoalRequired** Is a goal required to be set to answer the question and if so 
 - **GoalCheck**Does the user have clear goals that relate to the question in mind?
 - **ContextCheck** Do I need any further context to answer this question?
-- **IfContextMissing** Call WorkingMemoryAgent and pull data missing - push to MasterAgent
-- **IfNotContextMissing** Either carry out the task with TaskAgent or Call WorkingMemoryAgent and pull appropriate guidance or information
+- **IfContextMissing** Calls QuestionGeneratorAgent to find missing context and generate actions or questions needed
+- **IfNotContextMissing** Either carries out the task with TaskAgent or Call WorkingMemoryAgent and pull appropriate guidance or information
 
-QuestionGeneratorAgent
+#### QuestionGeneratorAgent
 Calls the NextBestQuestion function in Neo4j which infers on missing information needed from the graph and generates a list of questions to be answered. Pushes quantity to the front end and also tells the user how many questions need to be asked.
 
 #### WorkingMemoryAgent:
-The WorkingMemory Agent writes to the working memory:
-- conversation context, 
+The WorkingMemory Agent Reads and Writes to the working memory:
+- conversation context
 - new web search information
-- new user information 
+- new user information
 
 #### LongTermMemorySynthesiserAgent (LTMSA):
 We take inspiration from how the brain stores events using 'Sparse Representation': Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
