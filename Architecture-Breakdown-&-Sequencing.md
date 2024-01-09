@@ -101,6 +101,3 @@ More to come!
 # Out of date diagrams:
 # Sequencing
 ![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
-
-# Architecture Breakdown
-![ArchitectureOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureOverview.png)
