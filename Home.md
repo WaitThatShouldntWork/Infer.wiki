@@ -1,5 +1,9 @@
 Welcome to the InferGPT wiki!
 
+## How it works:
+# Architecture Breakdown
+![ArchitectureFlowOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureFlowOverview.png)
+
 ## _Why_ InferGPT?
 Language models are great a predicting the next token - as they are designed to. 
 The issue though, compared to humans, is when one human requests another, we very rarely just spew out a response.
