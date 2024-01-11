@@ -1,7 +1,6 @@
 Welcome to the InferGPT wiki!
 
-## North Start of how it will (probably) work:
-# Architecture Breakdown
+# North Star of how it will (probably) work:
 ![ArchitectureFlowOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureFlowOverview.png)
 
 
