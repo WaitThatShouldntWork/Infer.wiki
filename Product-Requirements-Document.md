@@ -20,7 +20,7 @@ Task: Implement user permission protocols for data access.
 User Story: As a user, I want to be able to easily from various sources so that it can understand me better.
 #### Task: Create a front end 
 
-**Task:** Front end should have the ability to type messages
+#### Task: Front end should have the ability to type messages
 **Inspiration:**:
 https://github.com/mckaywrigley/chatbot-ui
 
