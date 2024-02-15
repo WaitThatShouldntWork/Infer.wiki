@@ -13,7 +13,19 @@ See graph ontology example: {Example}
 ### a. Data Ingestion
 **User Story:** As a user, I want the AI to access my data from various sources so that it can understand me better.
 
-Task: enable InferGPT to pull data from local folders
+Get up to speed with current research and agent designs:
+AutoGPT
+Autogen
+Voyager
+GPT Engineer
+LangChain
+LangGraph & multiAgents
+CrewAI
+LLM movie agent
+
+
+
+**Task:** enable InferGPT to pull data from local folders
 **Inspiration:**:
 https://github.com/microsoft/autogen
 
