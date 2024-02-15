@@ -161,6 +161,7 @@ The AI should be able to:
 * It becomes ASI /s
 
 ## 11. Future Enhancements
+* Local models / Ollama
 * Expansion of data sources
 * Predictive Needs / Forecast intent
 * Recommend Actions
