@@ -132,6 +132,7 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 
 ## 6. Acceptance Criteria
 The AI should be able to:
+* MasterAgent should have a json list of agents that are able to be switched on and off
 * clarify intent or task within a reasonable amount of questions (# to be defined - estimated 3 to 10)
 * ingest data from approved sources with user consent.
 * maintain a conversational context and recall previous interactions.
