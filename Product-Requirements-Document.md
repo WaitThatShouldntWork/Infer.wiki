@@ -105,15 +105,15 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 [AutoGen](https://github.com/microsoft/autogen/tree/main)
 
 **Task:** Create Skill library & self verify
-AI User Story: As an AI, I need to be able to adapt to unseen situations. This will require creating a new custom agent, tool or skill to achieve my task.
+**AI User Story:** As an AI, I need to be able to adapt to unseen situations. This will require creating a new custom agent, tool or skill to achieve my task.
 [Voyager](https://arxiv.org/pdf/2305.16291.pdf)
 
 **Task:** Create Automatic Curriculum
-AI User Story: As an AI, I need a progressive increase in difficulty to enable a manageable learning process, so I should provide myself with a steady stream of new tasks and challenges to achieve a given task or goal.
+**AI User Story:** As an AI, I need a progressive increase in difficulty to enable a manageable learning process, so I should provide myself with a steady stream of new tasks and challenges to achieve a given task or goal.
 [Voyager](https://arxiv.org/pdf/2305.16291.pdf)
 
 ### e. Task Execution
-User Story: As a user, I want the AI to perform tasks on my behalf.
+**User Story:** As a user, I want the AI to perform tasks on my behalf.
 
 **Task:** Build a task management Canvas that the AI can use to execute user commands.
 
@@ -125,15 +125,16 @@ User Story: As a user, I want the AI to perform tasks on my behalf.
 **Task:** Create a reporting system for task outcomes.
 
 ### f. Next Best Question
-User Story: As a user, I want the AI to be very clear on my intent and if in doubt, ask questions to check understanding before responding with an answer or carrying out a task. 
+**User Story:** As a user, I want the AI to be very clear on my intent and if in doubt, ask questions to check understanding before responding with an answer or carrying out a task. 
 
 **Task:** Design an inference engine that utilizes the knowledge graph for deep understanding.
 
 ### 6. Acceptance Criteria
-The AI should ask for a reasonable amount
-The AI must be able to ingest data from approved sources with user consent.
-The AI should maintain a conversational context and recall previous interactions.
-The AI should be able to perform designated tasks as instructed by the user.
+* The AI should be able to clarify intent or task within a reasonable amount of questions (# to be defined - estimated 3 to 10)
+* The AI must be able to ingest data from approved sources with user consent.
+* The AI should maintain a conversational context and recall previous interactions.
+* The AI should be able to perform designated tasks as instructed by the user.
+* The AI should be able to create new agents and skills if tasked to action in an area its unfamiliar with
 
 ### 7. Benchmarking
 * [AutoGPT Benchmark](https://github.com/Significant-Gravitas/AutoGPT/tree/master/benchmark)
