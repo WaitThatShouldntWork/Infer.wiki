@@ -131,11 +131,14 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 **Task:** Design an inference engine that utilizes the knowledge graph for deep understanding.
 
 ## 6. Acceptance Criteria
-* The AI should be able to clarify intent or task within a reasonable amount of questions (# to be defined - estimated 3 to 10)
-* The AI must be able to ingest data from approved sources with user consent.
-* The AI should maintain a conversational context and recall previous interactions.
-* The AI should be able to perform designated tasks as instructed by the user.
-* The AI should be able to create new agents and skills if tasked to action in an area its unfamiliar with
+The AI should be able to:
+* clarify intent or task within a reasonable amount of questions (# to be defined - estimated 3 to 10)
+* ingest data from approved sources with user consent.
+* maintain a conversational context and recall previous interactions.
+* perform designated tasks as instructed by the user.
+* create new agents and skills if tasked to action in an area its unfamiliar with
+* Use APIs or local LLMs
+* The AI should be able to compete and be benched on public AI agent benchmarks 
 
 ## 7. Benchmarking
 * [AutoGPT Benchmark](https://github.com/Significant-Gravitas/AutoGPT/tree/master/benchmark)
