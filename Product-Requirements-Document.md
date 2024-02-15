@@ -100,7 +100,8 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 **Task:** Create Data Agent
 
 **Task:** Create Synthiser Agent
-** Inspiration **
+
+**Inspiration**
 [Evo Ninja](https://github.com/polywrap/evo.ninja/tree/dev)
 [AutoGen](https://github.com/microsoft/autogen/tree/main)
 
