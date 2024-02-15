@@ -129,33 +129,33 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 
 **Task:** Design an inference engine that utilizes the knowledge graph for deep understanding.
 
-### 6. Acceptance Criteria
+## 6. Acceptance Criteria
 * The AI should be able to clarify intent or task within a reasonable amount of questions (# to be defined - estimated 3 to 10)
 * The AI must be able to ingest data from approved sources with user consent.
 * The AI should maintain a conversational context and recall previous interactions.
 * The AI should be able to perform designated tasks as instructed by the user.
 * The AI should be able to create new agents and skills if tasked to action in an area its unfamiliar with
 
-### 7. Benchmarking
+## 7. Benchmarking
 * [AutoGPT Benchmark](https://github.com/Significant-Gravitas/AutoGPT/tree/master/benchmark)
 * [Agent Board](https://github.com/hkust-nlp/AgentBoard)
 
-### 8. Dependencies
+## 8. Dependencies
 * Data Privacy Laws and Regulations
 * Third-Party Data Source APIs
 * Open AI / Hardware/Server requirements for running LLMs
 * Neo4j Desktop or cloud
 
-### 9. Out of Scope
+## 9. Out of Scope
 * Any data source integrations without user consent****
 * Actions beyond the agreed-upon user permissions****
 
-### 10. Risks
+## 10. Risks
 * Data breaches and privacy concerns
 * User reliance on AI for decision-making
 * It becomes ASI /s
 
-### 11. Future Enhancements
+## 11. Future Enhancements
 * Expansion of data sources
 * Predictive Needs / Forecast intent
 * Recommend Actions
