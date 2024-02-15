@@ -8,7 +8,7 @@ InferGPT aims to be an AI that personalizes interactions based on the user's spe
 ## 3. Target Demographic & Sector
 Initially start as a Financial assistant to keep the scope narrow, but keep in mind our approach should then work for any direction the user wishes to send InferGPT and therefore be general. 
 
-See graph ontology example: {Example} and especially [voyager](https://arxiv.org/pdf/2305.16291.pdf) paper for how InferGPt can learn new skills in unfamiliar domains.
+See graph ontology example: {Example} and especially [voyager](https://arxiv.org/pdf/2305.16291.pdf) paper for how InferGPT can learn new skills in unfamiliar domains.
 
 ## 4. Onboarding
 Get up to speed with current research and agent designs:
