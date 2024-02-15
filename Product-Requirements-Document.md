@@ -89,7 +89,9 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 [Text to Cypher](https://github.com/easwee/text2cypher)
 
 ### d. Neo4j Knowledge graph
-User Story: As an AI, to be able to infer the next best question, personalise, and remember conversations and other functions, I'll need a memory.
+
+**User Story:** As an AI, to be able to infer the next best question, personalise, and remember conversations and other functions, I'll need a memory.
+
 **Task:** Create a knowledge graph that stores and processes personal user data.
 **Task:** Support text to cypher llm that can manage ontology, database and read/write to store.
 **Task:** Support goal setting with tracking and reminders.
