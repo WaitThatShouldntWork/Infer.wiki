@@ -9,34 +9,38 @@ InferGPT aims to be an AI that personalizes interactions based on the user's spe
 Essentially start as a Financial assistant initially to keep the scope narrow, but keep in mind this should grow to be general. 
 See graph ontology example: {Example}
 
-## 4. Features and User Stories
-### a. Data Ingestion
-**User Story:** As a user, I want the AI to access my data from various sources so that it can understand me better.
-
+## 4. Onboarding
 Get up to speed with current research and agent designs:
 AutoGPT
 Autogen
 Voyager
 GPT Engineer
 LangChain
-LangGraph & multiAgents
+LangGraph & MultiAgents
 CrewAI
 LLM movie agent
 
+## 5. Features and User Stories
 
+### a. Data Ingestion
+**User Story:** As a user, I want the AI to access my data from various sources so that it can understand me better.
 
-**Task:** enable InferGPT to pull data from local folders
+**Task:** Enable InferGPT to pull data from local folders
+
 **Inspiration:**:
 https://github.com/microsoft/autogen
 
+**Task:** Create an onboarding conversation flow that gathers some high-level info about the user. e.g "what would you like me to know about you first, or I can help you set a goal and go from there?" 
+
 **Task:** Develop a secure API integration framework to pull data from designated data sources.
+
 **Task:** Implement user permission protocols for data access.
 
 ### b. Conversational Inference
 User Story: As a user, I want to be able to easily from various sources so that it can understand me better.
 **Task:** Create a front end 
 
-#### Task: Front end should have the ability to type messages
+#### Task: Front end should have the ability to type messages & select model usage
 **Inspiration:**:
 https://github.com/mckaywrigley/chatbot-ui
 
