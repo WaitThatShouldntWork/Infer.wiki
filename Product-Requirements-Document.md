@@ -30,21 +30,25 @@ LLM movie agent
 **Inspiration:**:
 https://github.com/microsoft/autogen
 
-**Task:** Create an onboarding conversation flow that gathers some high-level info about the user. e.g "what would you like me to know about you first, or I can help you set a goal and go from there?" 
+**Task:** Create an onboarding conversation flow that gathers some high-level info about the user. e.g "What would you like me to know about you first, or I can help you set a goal and go from there?" 
 
 **Task:** Develop a secure API integration framework to pull data from designated data sources.
 
 **Task:** Implement user permission protocols for data access.
 
 ### b. Conversational Inference
-User Story: As a user, I want to be able to easily from various sources so that it can understand me better.
+User Story: As a user, I want to be able to easily from various sources so that they can understand me better.
 **Task:** Create a front end 
 
-#### Task: Front end should have the ability to type messages & select model usage
-**Inspiration:**:
-https://github.com/mckaywrigley/chatbot-ui
+#### Task: Front end should have the ability to type messages & select model usage.
 
-**Task:** The front end should display what it's thinking, what phase of action it's at, and how many questions it needs to ask before its confident in its response/task and source of information
+**Inspiration:**:
+* [ChatGPT rip off](https://github.com/mckaywrigley/chatbot-ui)
+* Streamlit 
+* Gradio
+
+**Task:** The front end should display what it's thinking, what phase of action it's at, and how many questions it needs to ask before its confident in its response/task and source of information.
+
 **Inspiration:**:
 * [Movie Agent](https://github.com/tomasonjo/llm-movieagent)
 * [Evo Ninja ](https://github.com/polywrap/evo.ninja/tree/dev)
@@ -55,12 +59,13 @@ https://github.com/mckaywrigley/chatbot-ui
 User Story: As a user, I want the AI to perform complex tasks on my behalf and be personalised to my situation.
 
 **Task:** Explore and decide on agent frameworks:
+
 **Inspiration**
 [LangGraph](https://github.com/langchain-ai/langgraph/blob/main/examples/multi_agent/hierarchical_agent_teams.ipynb)
 [Microsoft Semantic Kernal SDK](https://github.com/microsoft/semantic-kernel)
 [Crew AI](https://github.com/joaomdmoura/crewAI)
 
-Task: Create Master Agent
+**Task:** Create Master Agent
 ** Inspiration **
 [Evo Ninja](https://github.com/polywrap/evo.ninja/tree/dev)
 
@@ -70,9 +75,6 @@ Task: Create Master Agent
 ** Inspiration ** 
 [Text to Cypher](https://github.com/easwee/text2cypher)
 
-Requirements:
-
-
 **Task:** Create Data Agent
 
 **Task:** Create Synthiser Agent
@@ -80,25 +82,30 @@ Requirements:
 [Evo Ninja](https://github.com/polywrap/evo.ninja/tree/dev)
 [AutoGen](https://github.com/microsoft/autogen/tree/main)
 
-**Task:** Create Skill library
-AI User Story:
+**Task:** Create Skill library & self verify
+AI User Story: As an AI, I need to be able to adapt to unseen situations. This will require creating a new custom agent, tool or skill to achieve my task.
 [Voyager](https://arxiv.org/pdf/2305.16291.pdf)
 
 **Task:** Create Automatic Curriculum
-AI User Story:
+AI User Story: As an AI, I need a progressive increase in difficulty to enable a manageable learning process, so I should provide myself with a steady stream of new tasks and challenges to achieve given task or goal.
 [Voyager](https://arxiv.org/pdf/2305.16291.pdf)
 
 ### d. Task Execution
 User Story: As a user, I want the AI to perform tasks on my behalf.
 
 **Task:** Build a task management Canvas that the AI can use to execute user commands.
-**Inspiration**: Evo Ninja / AutoGen
+**Inspiration**: 
+* Evo Ninja
+* AutoGen
+* CrewAI
+
 **Task:** Create a reporting system for task outcomes.
 
 ### f. Next Best Question
 User Story: As a user, I want the AI to be very clear on my intent and if in doubt, ask questions to check understanding before responding with an answer or carrying out a task. 
 
 Task: Create a knowledge graph that stores and processes personal user data.
+
 Task: Design an inference engine that utilizes the knowledge graph for deep understanding.
 
 ###5. Acceptance Criteria
