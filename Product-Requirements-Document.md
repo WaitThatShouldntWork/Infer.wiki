@@ -69,6 +69,8 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 * [Crew AI](https://github.com/joaomdmoura/crewAI)
 * [Custom like Evo Ninja](https://github.com/polywrap/evo.ninja/tree/dev)
 
+**Task** stream chain of thought to terminal
+
 **Task:** Create Master Agent
 
 **Inspiration**
