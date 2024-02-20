@@ -72,7 +72,7 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 
 **Task** stream chain of thought to terminal
 
-**Task:** Create Master Agent
+**Task:** Create Director Agent
 
 **Inspiration**
 * [Evo Ninja](https://github.com/polywrap/evo.ninja/tree/dev)
@@ -135,12 +135,12 @@ User Story: As a user, I want the AI to perform complex tasks on my behalf and b
 
 ## 6. Acceptance Criteria
 The AI should be able to:
-* MasterAgent should have a json list of agents that are able to be switched on and off
+* have a JSON list of agents that can be switched on and off (fed into director agent) 
 * clarify intent or task within a reasonable amount of questions (# to be defined - estimated 3 to 10)
 * ingest data from approved sources with user consent.
-* maintain a conversational context and recall previous interactions.
+* Maintain a conversational context and recall previous interactions.
 * perform designated tasks as instructed by the user.
-* create new agents and skills if tasked to action in an area its unfamiliar with
+* create new agents and skills if tasked to action in an area it's unfamiliar with
 * Use APIs or local LLMs
 * The AI should be able to compete and be benched on public AI agent benchmarks 
 
