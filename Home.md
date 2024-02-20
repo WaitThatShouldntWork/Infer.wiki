@@ -27,3 +27,5 @@ Graphs are great at this sort of task. They infer fast and they carry deep conte
 Most excitingly they also:
 1. Act as super-vector stores with Neo4j's cypher language, providing better performance vs cosine similarity methods.
 2. Make great recommendation models - graphs could even start to predict what you want to do next!
+
+For a deeper dive I highly recommend the Neo4j [Going Meta](https://m.youtube.com/watch?v=9DxwgIKVSHY&t=2728s) YouTube series 
