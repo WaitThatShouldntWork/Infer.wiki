@@ -21,6 +21,7 @@ Get up to speed with current research and agent designs:
 * [LangGraph and Multi Agents](https://github.com/langchain-ai/langgraph/blob/main/examples/multi_agent/hierarchical_agent_teams.ipynb)
 * [CrewAI](https://github.com/joaomdmoura/crewAI)
 * [Movie Agent](https://github.com/tomasonjo/llm-movieagent)
+* [Knowledge graph RAG][https://www.youtube.com/watch?v=bRD09ndyJNs&list=PL9Hl4pk2FsvX-5QPvwChB-ni_mFF97rCE&index=21&pp=iAQB]
 
 ## 5. Features and User Stories
 
