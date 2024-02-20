@@ -1,17 +1,17 @@
 ## Agents
 
 ### Orchestration Agents
-#### MasterAgent
+#### DirectorAgent
 Inspired by the delocalised processing of the human brain: this agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
 
 The process loops:
-- **Predict Next Step:** For each iteration of the execution loop, MasterAgent starts by making an informed prediction about what the best next step should be. The predictBestNextStep method will take three parameters:
+- **Predict Next Step:** For each iteration of the execution loop, DirectorAgent starts by making an informed prediction about what the best next step should be. The predictBestNextStep method will take three parameters:
 
 1) messages: An array of ChatMessage objects from working memory, representing the conversation history.
 2) previousAgent: An optional parameter representing the agent that was used in the previous step.
 3) terminationStr: An optional string used to signal the termination of the process.
 
-- **Select Best Agent:** Based on this prediction, MasterAgent selects a best-fit agent persona.
+- **Select Best Agent:** Based on this prediction, DirectorAgent selects a best-fit agent persona.
 
 - **Contextualize Chat History:** Based on the prediction from step 1 and the agent persona in step 2, the complete chat history is "contextualized" and only the most relevant messages are used for the final evaluation step.
 
