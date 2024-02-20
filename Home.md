@@ -4,9 +4,9 @@ Welcome to the InferGPT wiki!
 ![ArchitectureFlowOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureFlowOverview.png)
 
 ## High level Sequence
-1) User utterance sent to Master Agent
-2) Master Agent reviews current ‘world state’ by reviewing canvas, previous actions and conversation history. 
-3) Master creates an initial plan to be reviewed by planner Agent
+1) User utterance sent to Director Supervisor
+2) Director Supervisor reviews current ‘world state’ by reviewing canvas, previous actions and conversation history. 
+3) Director creates an initial plan to be reviewed by planner Agent
 4) Planner Agent queries data science algorthims based on graph to make predictions based on given plan. If confidence on next steps/response is low, questions are returned to gather further information and goes in a loop until confidence high.
 5) Memory agent captures every action and conversation history. And is used to retrain the long term memory based how close its initial guesses were. New informstion if useful to precitions is stored
 
