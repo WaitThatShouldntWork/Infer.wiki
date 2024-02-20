@@ -30,7 +30,7 @@ Get up to speed with current research and agent designs:
 
 **Task:** Enable InferGPT to pull data from local folders
 
-**Inspiration:**:
+**Inspiration:**
 [AutoGen](https://github.com/microsoft/autogen)
 
 **Task:** Create an onboarding conversation flow that gathers some high-level info about the user. e.g "What would you like me to know about you first, or I can help you set a goal and go from there?" 
