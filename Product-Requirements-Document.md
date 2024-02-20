@@ -11,17 +11,20 @@ Initially start as a Financial assistant to keep the scope narrow, but keep in m
 See graph ontology example: {Example} and especially [voyager](https://arxiv.org/pdf/2305.16291.pdf) paper for how InferGPT can learn new skills in unfamiliar domains.
 
 ## 4. Onboarding
-Get up to speed with current research and agent designs:
+Get up to speed with current research and agent designs (in order of priority & insight):
 * [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)
-* [AutoGen](https://github.com/microsoft/autogen)
 * [Voyager](https://arxiv.org/pdf/2305.16291.pdf)
+* [Movie Agent](https://github.com/tomasonjo/llm-movieagent)
+* [Knowledge graph RAG](https://www.youtube.com/watch?v=bRD09ndyJNs&list=PL9Hl4pk2FsvX-5QPvwChB-ni_mFF97rCE&index=21&pp=iAQB)
 * [Evo Ninja ](https://github.com/polywrap/evo.ninja/tree/dev)
-* [GPT Engineer](https://github.com/gpt-engineer-org/gpt-engineer)
+
+More of the same & agent frameworks:
+
 * [Langchain](https://www.langchain.com/langchain)
 * [LangGraph and Multi Agents](https://github.com/langchain-ai/langgraph/blob/main/examples/multi_agent/hierarchical_agent_teams.ipynb)
 * [CrewAI](https://github.com/joaomdmoura/crewAI)
-* [Movie Agent](https://github.com/tomasonjo/llm-movieagent)
-* [Knowledge graph RAG](https://www.youtube.com/watch?v=bRD09ndyJNs&list=PL9Hl4pk2FsvX-5QPvwChB-ni_mFF97rCE&index=21&pp=iAQB)
+* [AutoGen](https://github.com/microsoft/autogen)
+* [GPT Engineer](https://github.com/gpt-engineer-org/gpt-engineer)
 
 ## 5. Features and User Stories
 
