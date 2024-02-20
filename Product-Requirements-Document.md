@@ -44,7 +44,7 @@ Get up to speed with current research and agent designs:
 **User Story:** As a user, I want to be able to easily from various sources so that they can understand me better.
 **Task:** Create front end 
 
-**Inspiration:**:
+**Inspiration:**
 * [ChatGPT rip off](https://github.com/mckaywrigley/chatbot-ui)
 * Streamlit 
 * Gradio
