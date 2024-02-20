@@ -147,11 +147,15 @@ The AI should be able to:
 ## 7. Benchmarking
 * [AutoGPT Benchmark](https://github.com/Significant-Gravitas/AutoGPT/tree/master/benchmark)
 * [Agent Board](https://github.com/hkust-nlp/AgentBoard)
+* Strech goal: reach #1 on the AutoGPT benchmark!
+
+**Other benchmarks to consider:**
+[GAIA](https://arxiv.org/abs/2311.12983)
 
 ## 8. Dependencies
 * Data Privacy Laws and Regulations
 * Third-Party Data Source APIs
-* Open AI / Hardware/Server requirements for running LLMs
+* Open AI / Hardware / Cloud requirements for running LLMs
 * Neo4j Desktop or cloud
 
 ## 9. Out of Scope
