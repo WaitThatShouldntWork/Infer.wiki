@@ -14,10 +14,10 @@ Welcome to the InferGPT wiki!
 * **Evaluate & deliver** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 #### Director Self reflect & Self verify:
 
-* **Returning of task:** Director is passed a summary of the task assigned by another supervisor and is told whether it is done successfully or not. If not completed successfully, a detailed review is given to describe why not and what is needed to succeed next time.
+**Returning of task:** Director is passed a summary of the task assigned by another supervisor and is told whether it is done successfully or not. If not completed successfully, a detailed review is given to describe why not and what is needed to succeed next time.
 
 * **If the task is completed successfully:** This pattern is looped until all tasks listed in the canvas are completed and the response is handed back to the user.
-* **If the task is not completed successfully:** Director 
+* **If the task is not completed successfully:** Director passes on the failed task and feedback to the quartermaster, which analysis and creates new agents or tools to fulfill the task goals. This is passed back to Director once complete and the loop is repeated. 
 
 
 * Planner Agent queries data science algorthims based on graph to make predictions based on given plan. If confidence on next steps/response is low, questions are returned to gather further information and goes in a loop until confidence high.
