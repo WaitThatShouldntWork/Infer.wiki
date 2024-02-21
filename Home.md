@@ -4,15 +4,18 @@ Welcome to the InferGPT wiki!
 ![ArchitectureFlowOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureFlowOverview.png)
 
 ## High level Sequence
+### Director Supervisor
 * User utterance sent to Director Supervisor
-* Director Supervisor reviews the current ‘world state’ by reviewing canvas, previous actions and conversation history. 
+* **Predict next step:** Director Supervisor reviews the current ‘world state’ by reviewing canvas, previous actions and conversation history. 
 
-* Director Supervisor predicts the next step and picks the most suitable supervisor to handle the next step.
+* **Select Supervisor** Director Supervisor predicts the next step and picks the most suitable supervisor to handle the next step.
+* **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step
+* **
+
 * Planner Agent queries data science algorthims based on graph to make predictions based on given plan. If confidence on next steps/response is low, questions are returned to gather further information and goes in a loop until confidence high.
 * Memory agent captures every action and conversation history. And is used to retrain the long term memory based how close its initial guesses were. New information if useful to predictions is stored
 
-Predict Next Step: For each iteration of the execution loop, Evo starts by making an informed prediction about what the best-next-step should be.
-Select Best Agent: Based on this prediction, Evo selects a best-fit agent persona.
+
 Contextualize Chat History: Based on the prediction from step 1, and the agent persona in step 2, the complete chat history is "contextualized" and only the most relevant messages are used for the final evaluation step.
 Evaluate and Execute: A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
