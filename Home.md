@@ -8,7 +8,7 @@ Welcome to the InferGPT wiki!
 * User utterance sent to Director Supervisor
 * **Predict next step:** Director Supervisor reviews the current ‘world state’ by reviewing canvas, previous actions and conversation history. 
 
-* **Select Supervisor** Director Supervisor predicts the next step and picks the most suitable supervisor to handle the next step.
+* **Select Supervisor** Director Supervisor predicts the next step, checks supervisor availability and picks the most suitable supervisor to handle the next step.
 * **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step
 * **
 
