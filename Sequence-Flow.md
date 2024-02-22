@@ -1,31 +1,42 @@
-## Agents
-## InferGPT Sequence Flow
+# InferGPT Sequence Flow
 
-### Director Supervisor
+## Director Supervisor
 * User utterance sent to Director Supervisor
-* **Predict next step:** Director Supervisor reviews the current ‘world state’ by reviewing canvas, previous actions and conversation history. 
+* **Predict next step:** Director Supervisor reviews the current ‘world state’:
 
-`Prompt: 
-You are a helpful assistant that tells me the next immediate task to
-do in Minecraft . My ultimate goal is to discover as many diverse
-things as possible , accomplish as many diverse tasks as possible
-and become the best Minecraft player in the world .`
+**World state:**
+* Short term memory: Conversation history {userMessage1: "Hello", inferMessage1: "Hi, how can I help?"},
+* Supervisors and Agents: {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
+* Previously completed and failed tasks
+* Chain of thought & Tip prompting: We ask GPT4 to first reason about current progress and suggest the next task. Hilariously, providing a tip has been found to increase performance.
 
-Predict next step: Director Supervisor reviews the current ‘world state’ and 
+* **Select Supervisor** Director Supervisor predicts the next step, is given supervisor availability by Agent and picks the most suitable supervisor to handle the next step.
 
-World state:
-
-* **Select Supervisor** Director Supervisor predicts the next step, is given supervisor availability by Agentand picks the most suitable supervisor to handle the next step.
 * **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step
 * **Evaluate & deliver** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
-#### Director Self reflect & Self verify:
+
+### Director Self reflect & Self verify:
 
 **Returning of task:** Director is passed a summary of the task assigned by another supervisor and is told whether it is done successfully or not. 
 If not completed successfully, a detailed review is given to describe why not and what is needed to succeed next time.
 
 * **If the task is completed successfully:** This pattern is looped until all tasks listed in the canvas are completed and the response is handed back to the user.
 * **If the task is not completed successfully:** Director passes on the failed task and feedback to the quartermaster, which analyses the error. It then creates new agents or tools to fulfil the task goals. This is passed back to the Director once complete and the loop is then repeated. 
-* Updated status of quartermaster is fed back to the Automatic curriculum agent
+* Updated status of the quartermaster is fed back to the Automatic curriculum agent
+
+
+
+**Additional Context**
+We leverage GPT3.5 to self-ask questions to provide additional context and increase the chance of task success. Each question is paired with a concept that is used for retrieving the most relevant document from the knowledge graph. We feed the document content to GPT3.5 to answer the self-written questions.
+
+`Additional Context Prompt: 
+You are a helpful assistant that answers my question about {topic}.
+I will give you the following information :
+Question : ...
+You will answer the question based on the context ( only if available
+and helpful ) and your own knowledge of {topic}.
+1) Start your answer with " Answer : ".
+2) Answer " Answer : Unknown " if you don ’ t know the answer .`
 
 
 * Planner Agent queries data science algorthims based on graph to make predictions based on given plan. If confidence on next steps/response is low, questions are returned to gather further information and goes in a loop until confidence high.
