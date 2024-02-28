@@ -111,8 +111,11 @@ Coming soon
 #### Recommendation engine
 Coming Soon
 
-#### NextBestQuestion
+#### Next Best Question
 Uses an inference engine (yet to be decided, could be as simple as a property check) that checks for the goal and decides what information is needed before being able to provide recommendations, options, advice or carry out a task.
+
+Next Best Question Condenders:
+[Deepminds AMIE](https://arxiv.org/pdf/2401.05654.pdf#:~:text=AMIE%20is%20a%20conversational%20medical,question%20answering%2C%20and%20summarization%20datasets.)
 
 ### Memory Modules
 
