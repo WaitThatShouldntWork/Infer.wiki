@@ -1,8 +1,8 @@
 # InferGPT Sequence Flow
 
 ## Director Supervisor
-* User utterance sent to Director Supervisor
-* **Predict next step:** Director Supervisor reviews the current ‘world state’:
+1. User utterance sent to Director Supervisor
+2. **Predict next step:** Director Supervisor reviews the current ‘world state’:
 
 **World state:**
 * Short term memory: Conversation history {userMessage1: "Hello", inferMessage1: "Hi, how can I help?"},
@@ -10,7 +10,7 @@
 * Previously completed and failed tasks
 * Chain of thought & Tip prompting: We ask GPT4 to first reason about current progress and suggest the next task. Hilariously, providing a tip has been found to increase performance.
 
-* **Select Supervisor** Director Supervisor predicts the next step, is given supervisor availability by Agent and picks the most suitable supervisor to handle the next step.
+3. **Select Supervisor:** Director Supervisor predicts the next step, is given supervisor availability by Agent and picks the most suitable supervisor to handle the next step.
 
 * **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step
 * **Evaluate & deliver** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
@@ -29,14 +29,7 @@ If not completed successfully, a detailed review is given to describe why not an
 **Additional Context**
 We leverage GPT3.5 to self-ask questions to provide additional context and increase the chance of task success. Each question is paired with a concept that is used for retrieving the most relevant document from the knowledge graph. We feed the document content to GPT3.5 to answer the self-written questions.
 
-`Additional Context Prompt: 
-You are a helpful assistant that answers my question about {topic}.
-I will give you the following information :
-Question : ...
-You will answer the question based on the context ( only if available
-and helpful ) and your own knowledge of {topic}.
-1) Start your answer with " Answer : ".
-2) Answer " Answer : Unknown " if you don ’ t know the answer .`
+`Additional Context Prompt: You are a helpful assistant that answers my question about {topic}. I will give you the following information: Question : ... You will answer the question based on the context ( only if available and helpful ) and your own knowledge of {topic} 1) Start your answer with " Answer : ". 2) Answer " Answer : Unknown " if you don ’ t know the answer .`
 
 
 * Planner Agent queries data science algorthims based on graph to make predictions based on given plan. If confidence on next steps/response is low, questions are returned to gather further information and goes in a loop until confidence high.
