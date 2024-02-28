@@ -5,12 +5,12 @@
 2. **Predict next step:** Director Supervisor reviews the current ‘world state’:
 
 **World state:**
-* Short term memory: Conversation history {userMessage1: "Hello", inferMessage1: "Hi, how can I help?"},
+* Short term memory: Conversation history {userMessage1: "Hello", AIMessage1: "Hi, how can I help?"},
 * Supervisors and Agents: {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
 * Previously completed and failed tasks
 * Chain of thought & Tip prompting: We ask GPT4 to first reason about current progress and suggest the next task. Hilariously, providing a tip has been found to increase performance.
 
-3. **Select Supervisor:** Director Supervisor predicts the next step, is given supervisor availability by Agent and picks the most suitable supervisor to handle the next step.
+3. **Select Supervisor:** After Director Supervisor predicts the next step, it is given the availability of other Supervisor agents it can use. It picks the most suitable supervisor to handle the next step.
 
 * **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step
 * **Evaluate & deliver** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
