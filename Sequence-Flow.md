@@ -80,51 +80,59 @@ Task: Study [specific topic] for [duration].
 
 Evaluate and Execute: A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
-#### QuestionGeneratorAgent
+# Inference Team
+## Inference Supervisor
+
+## Next Best Question Agent
 Calls the NextBestQuestion function in Neo4j which infers on missing information needed from the graph and generates a list of questions to be answered. Pushes quantity to the front end and also tells the user how many questions need to be asked.
 
-#### WorkingMemoryAgent:
+Next Best Question Contenders:
+* Plain and simple IFs on the graph edge.
+*[Deepminds AMIE] https://arxiv.org/pdf/2401.05654.pdf#:~:text=AMIE%20is%20a%20conversational%20medical,question%20answering%2C%20and%20summarization%20datasets.)
+* [20 questions using graphs](https://arxiv.org/abs/1911.05161)
+* [Contextual bandits](https://www.researchgate.net/publication/351859684_Bandit_algorithms_to_personalize_educational_chatbots)
+
+# Memory Team
+### Memory Supervisor
+
+### MemoryAgent:
 The WorkingMemory Agent Reads and Writes to the working memory:
 - conversation context
 - new web search information
 - new user information
 
-#### LongTermMemorySynthesiserAgent (LTMSA):
-We take inspiration from how the brain stores events using 'Sparse Representation': Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
-Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection. How this functions exactly is yet to be worked out.
+# Task team
+## Task Supervisor
 
-We're unsure whether few-shot will be enough to achieve 'cleaning up' the graph after a conversation has ended.
+## CsvAnalyst Agent: 
+This agent is designed to perform various operations on CSV data, such as adding columns, filtering rows, joining by column, ordering columns, sorting by column, summing up column values, and writing files.
 
-ProspectiveAgent: Reads and writes to prospective memory for appointments, dates or events that are due to happen in the future.
+## Developer Agent:
+This agent seems to be focused on development-related tasks, including reading and writing files, and reading directories. It also has commented-out functions for running Pytest and initializing Poetry, indicating potential capabilities for Python development workflows.
 
-### Task Agents
+## Researcher Agent: 
+This agent is equipped for conducting web research, scraping text, and handling file operations (reading and writing files and reading directories).
 
-CsvAnalystAgent: This agent is designed to perform various operations on CSV data, such as adding columns, filtering rows, joining by column, ordering columns, sorting by column, summing up column values, and writing files.
+## Synthesizer Agent: 
+The SynthesizerAgent is focused on synthesizing or combining information, supported by file reading and writing capabilities.
 
-DeveloperAgent: This agent seems to be focused on development-related tasks, including reading and writing files, and reading directories. It also has commented-out functions for running Pytest and initializing Poetry, indicating potential capabilities for Python development workflows.
 
-ResearcherAgent: This agent is equipped for conducting web research, scraping text, and handling file operations (reading and writing files, reading directories).
 
-SynthesizerAgent: The SynthesizerAgent is focused on synthesizing or combining information, supported by file reading and writing capabilities.
 
-## Neo4j 
-
-### Data Science
-
-#### Intent prediction
-Coming soon
-
-#### Recommendation engine
-Coming Soon
-
-#### Next Best Question
-Uses an inference engine (yet to be decided, could be as simple as a property check) that checks for the goal and decides what information is needed before being able to provide recommendations, options, advice or carry out a task.
-
-Next Best Question Condenders:
-*[Deepminds AMIE](https://arxiv.org/pdf/2401.05654.pdf#:~:text=AMIE%20is%20a%20conversational%20medical,question%20answering%2C%20and%20summarization%20datasets.)
-* [20 questions using graphs](https://arxiv.org/abs/1911.05161)
 
 ### Memory Modules
+
+
+
+
+# Future ideas / backlog
+#### LongTermMemorySynthesiserAgent (LTMSA):
+We take inspiration from how the brain stores events using 'Sparse Representation': Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
+Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection.
+#### Intent prediction Agent
+Coming soon
+#### Recommendation Agent
+Coming Soon
 
 #### Working
 When a new conversation starts, a copy of the episodic/semantic graph is made to store conversation, tasks etc. It's also used to infer and carry out most functions below. Once the conversation has finished, the conversation and any actions taken are summarised, and the graph is then restructured and formatted back into long-term memory to be more suitable and efficient (see long-term processing) for later use if new nodes and relationships have been made.
@@ -139,8 +147,6 @@ Semantic Memory is needed to recall facts.
 #### Prospective
 Used to remember appointments, dates or events that are due to happen in the future.
 
-#### 
-
 #### Long-term memory ontology
 ##### Labels & nodes
 ##### Node properties
@@ -151,10 +157,3 @@ Used to remember appointments, dates or events that are due to happen in the fut
 ##### Relationships 
 
 ##### Relationship properties
-
-
-More to come!
-
-# Out of date diagrams:
-# Sequencing
-![SequenceDiagram](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
