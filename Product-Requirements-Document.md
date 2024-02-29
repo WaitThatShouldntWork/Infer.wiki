@@ -178,6 +178,7 @@ The AI should be able to:
 
 ## 11. Future Enhancements
 * Local models / Ollama
+* QLoRa and [Self-learning LLMs](https://arxiv.org/pdf/2401.10020.pdf) when quartermaster creates new agent
 * Expansion of data sources
 * Predictive Needs / Forecast intent
 * Recommend Actions
