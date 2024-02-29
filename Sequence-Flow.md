@@ -12,8 +12,9 @@
 
 3. **Select Supervisor:** After Director Supervisor predicts the next step, it is given the availability of other Supervisor agents it can use. It picks the most suitable supervisor to handle the next step.
 
-* **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step
-* **Evaluate & deliver** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
+4. **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step.
+
+*5.**Evaluate & deliver** A final evaluation step using [Monte Carlo Tree search](https://github.com/langchain-ai/langgraph/blob/main/examples/lats/lats.ipynb) is run to determine what agent function is executed to try and further achieve the user's goal.
 
 ### Director Self reflect & Self verify:
 
@@ -28,33 +29,44 @@ This concludes the responsibilities of the Director Supervisor.
 **Additional Context**
 We leverage GPT3.5 to self-ask questions to provide additional context and increase the chance of task success. Each question is paired with a concept that is used for retrieving the most relevant document from the knowledge graph. We feed the document content to GPT3.5 to answer the self-written questions.
 
-`Additional Context Prompt: You are a helpful assistant that answers my question about {topic}. I will give you the following information: Question: ... You will answer the question based on the context ( only if available and helpful ) and your own knowledge of {topic} 1) Start your answer with " Answer: ". 2) Answer " Answer: Unknown " if you don’t know the answer .`
+_**Additional Context Prompt:**_ 
 
-**Automic curriculum agent**
+You are a helpful assistant that answers my question about {topic}. 
 
-**Automatic curriculum prompt**
-`You are a helpful assistant who tells me the next immediate task to do in {user request}. My ultimate goal is to discover as many diverse
-things as possible, accomplish as many diverse tasks as possible and become the best {user request category provider} in the world.
-I will give you the following information : {'Question 1: ...': 'Answer : ...', 'Question 2: ...': 'Answer : ...'}
-Tools available to Supervisor & agents: {tools}. Completed tasks so far: {completed tasks}. Failed tasks that are too hard: {failed tasks}. You must follow the following criteria: 1) You should act as a mentor and guide me to the next task based on my current learning progress.   2) Please be very specific about what further knowledge I need to get, how to complete a task or what tool to use.
-3) The next task should follow a concise format, such as " Mine [quantity] [block]", "Craft[quantity][item]", "Smelt[quantity][item]", "Kill[quantity][mob]", "Cook[quantity][food]", "Equip[item]" etc. It should be a single phrase. Do not propose multiple tasks at the same time. Do not mention anything else.
-4) The next task should not be too hard since I may not have the necessary resources or have learned enough skills to complete it yet.       5) The next task should be novel and interesting. I should look for rare resources, upgrade my equipment and tools using better materials, and discover new things. I should not be doing the same thing over and over again. 
-6) I may sometimes need to repeat some tasks if I need to collect more resources to complete more difficult tasks. Only repeat tasks if
-necessary. 
-7) Do not ask me to build or dig shelter even if it’s at night. I want to explore the world and discover new things. I don’t want to stay in one place.
-8) Tasks that require information beyond the player ’ s status to verify should be avoided . For instance , " Placing 4 torches " and " Dig a 2x1x2 hole " are not ideal since they require visual confirmation from the screen . All the placing , building , planting , and trading
-tasks should be avoided . Do not propose task starting with these keywords .
-You should only respond in the format as described below :
-RESPONSE FORMAT :
-Reasoning: Based on the information I listed above , do reasoning about
-what the next task should be.
-Task: The next task.
-Here’s an example response:
-Reasoning: The inventory is empty now, chop down a tree to get some wood.
-Task: Obtain a wood log .`
+I will give you the following information: 
+Question: ... You will answer the question based on the context ( only if available and helpful ) and your own knowledge of {topic}. 
+1) Start your answer with "Answer:". 
+2) Answer "Answer: Unknown" if you don’t know the answer.
 
+## Automatic curriculum agent
 
+_**Automatic curriculum prompt**_
+You are a versatile assistant tasked with guiding me through the next immediate step in accomplishing my goal related to [specific task or goal]. 
+My ultimate ambition is to explore a broad array of [relevant field or activity] topics, master various skills, and become the top expert in [specific field or area]. 
+To assist you, I will provide the following details: {'Question 1: ...': 'Answer: ...', 'Question 2: ...': 'Answer: ...'}, etc. 
 
+Tools available to the Supervisor & agents include: [list of tools]. Tasks completed so far include: [list of completed tasks]. 
+
+Tasks deemed too challenging and left incomplete: [list of failed tasks]. 
+You must adhere to the following criteria in your guidance:
+1) Act as a mentor, guiding me to the next task based on my learning progress and the information provided.
+2) Specify the knowledge I need to acquire or the steps needed to complete a task, including any relevant tools or methods.
+3) Propose the next task in a clear, concise format, such as "Gather [quantity] [item or information]", "Create [quantity] [item]", "Study [topic] for [duration]", etc. Issue one task at a time and avoid mentioning unrelated details.
+4) Ensure the task is achievable with my current resources and skill level to prevent overwhelming challenges.
+5) Each task should introduce a new and interesting element to avoid repetition and maintain engagement. Encourage exploration of uncommon resources, improvement of tools or skills, and discovery of new concepts.
+6) Repeat tasks only when necessary to accumulate resources or skills for more advanced objectives.
+7) Avoid suggesting tasks that limit exploration or creativity, such as constructing or remaining stationary for safety. The focus should be on expansion and discovery.
+8) Refrain from tasks that depend on real-time verification or visual confirmation, such as specific placements or constructions. 
+
+Focus on actions that are verifiable through the information provided. 
+
+RESPONSE FORMAT: 
+Reasoning: Based on the details above, explain the rationale behind the suggested next task. 
+Task: Clearly state the next task. 
+
+Example response: 
+Reasoning: Considering your current knowledge in [field] and the resources at your disposal, it's important to build foundational skills. 
+Task: Study [specific topic] for [duration].
 
 Evaluate and Execute: A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
