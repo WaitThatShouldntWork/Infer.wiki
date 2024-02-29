@@ -1,13 +1,14 @@
-# InferGPT Sequence Flow
+# Director Supervisor
+Inspired by the delocalised processing of the human brain: this agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
 
-## Director Supervisor
 1. User utterance sent to Director Supervisor
-2. **Predict next step:** Director Supervisor reviews the current ‘world state’:
+2. **Predict next step:** For each iteration of the execution loop, Director starts by making an informed prediction about what the best next step should be. Director Supervisor begins the prediction by first reviewing the current ‘world state’:
 
 > ## World state
 > * **Short term memory:** Conversation history {userMessage1: "Hello", AIMessage1: "Hi, how can I help?"},
 > * **Supervisors and Agents:** {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
 > * Previously completed, pending and failed tasks
+> * Previous use of agents & tools
 > * User Goal context and nodes of uncertainty
 > * List of questions to ask to achieve confidence
 > * Self reflections & verifications
@@ -47,7 +48,7 @@ Question: ... You will answer the question based on the context ( only if availa
 
 This concludes the responsibilities of the Director Supervisor.
 
-## Automatic curriculum agent
+# Automatic curriculum agent
 
 _**Automatic curriculum prompt**_
 You are a versatile assistant tasked with guiding me through the next immediate step in accomplishing my goal related to [specific task or goal]. 
@@ -78,34 +79,6 @@ Reasoning: Considering your current knowledge in [field] and the resources at yo
 Task: Study [specific topic] for [duration].
 
 Evaluate and Execute: A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
-
-
-### Orchestration Agents
-#### DirectorAgent
-Inspired by the delocalised processing of the human brain: this agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
-
-The process loops:
-- **Predict Next Step:** For each iteration of the execution loop, DirectorAgent starts by making an informed prediction about what the best next step should be. The predictBestNextStep method will take three parameters:
-
-1) messages: An array of ChatMessage objects from working memory, representing the conversation history.
-2) previousAgent: An optional parameter representing the agent that was used in the previous step.
-3) terminationStr: An optional string used to signal the termination of the process.
-
-- **Select Best Agent:** Based on this prediction, DirectorAgent selects a best-fit agent persona.
-
-- **Contextualize Chat History:** Based on the prediction from step 1 and the agent persona in step 2, the complete chat history is "contextualized" and only the most relevant messages are used for the final evaluation step.
-
-- **Evaluate and Execute:** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
-
-#### PlannerAgent
-The PlannerAgent, inspired by the prefrontal cortex is involved in planning and project management, with a focus on achieving set goals. It keeps checking that it's achieved the criteria for the goals set by the user.
-
-The process loops:
-- **GoalRequired** Is a goal required to be set to answer the question and if so 
-- **GoalCheck**Does the user have clear goals that relate to the question in mind?
-- **ContextCheck** Do I need any further context to answer this question?
-- **IfContextMissing** Calls QuestionGeneratorAgent to find missing context and generate actions or questions needed
-- **IfNotContextMissing** Either carries out the task with TaskAgent or Call WorkingMemoryAgent and pull appropriate guidance or information
 
 #### QuestionGeneratorAgent
 Calls the NextBestQuestion function in Neo4j which infers on missing information needed from the graph and generates a list of questions to be answered. Pushes quantity to the front end and also tells the user how many questions need to be asked.
