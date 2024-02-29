@@ -157,6 +157,7 @@ The AI should be able to:
 * [AutoGPT Benchmark](https://github.com/Significant-Gravitas/AutoGPT/tree/master/benchmark)
 * [Agent Board](https://github.com/hkust-nlp/AgentBoard)
 * Strech goal: reach #1 on the AutoGPT benchmark!
+* Outrageous goal: pass financial advisor exams?
 
 **Other benchmarks to consider:**
 [GAIA](https://arxiv.org/abs/2311.12983)
