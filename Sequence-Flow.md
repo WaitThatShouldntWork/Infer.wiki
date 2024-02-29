@@ -30,6 +30,8 @@ We leverage GPT3.5 to self-ask questions to provide additional context and incre
 
 `Additional Context Prompt: You are a helpful assistant that answers my question about {topic}. I will give you the following information: Question: ... You will answer the question based on the context ( only if available and helpful ) and your own knowledge of {topic} 1) Start your answer with " Answer: ". 2) Answer " Answer: Unknown " if you don’t know the answer .`
 
+**Automic curriculum agent**
+
 **Automatic curriculum prompt**
 `You are a helpful assistant who tells me the next immediate task to do in {user request}. My ultimate goal is to discover as many diverse
 things as possible, accomplish as many diverse tasks as possible and become the best {user request category provider} in the world.
