@@ -17,6 +17,7 @@ Get up to speed with current research and agent designs (in order of priority & 
 * [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)
 * [Voyager](https://arxiv.org/pdf/2305.16291.pdf)
 * [Movie Agent](https://github.com/tomasonjo/llm-movieagent)
+* [LangGraph Multi-carlo Tree search](https://github.com/langchain-ai/langgraph/blob/main/examples/lats/lats.ipynb)
 * [Knowledge graph RAG](https://www.youtube.com/watch?v=bRD09ndyJNs&list=PL9Hl4pk2FsvX-5QPvwChB-ni_mFF97rCE&index=21&pp=iAQB)
 * [Evo Ninja ](https://github.com/polywrap/evo.ninja/tree/dev)
 
