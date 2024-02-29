@@ -4,17 +4,19 @@
 1. User utterance sent to Director Supervisor
 2. **Predict next step:** Director Supervisor reviews the current ‘world state’:
 
-**World state:**
-* Short term memory: Conversation history {userMessage1: "Hello", AIMessage1: "Hi, how can I help?"},
-* Supervisors and Agents: {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
-* Previously completed and failed tasks
-* Chain of thought & Tip prompting: We ask GPT4 to first reason about current progress and suggest the next task. Hilariously, providing a tip has been found to increase performance.
+> **World state:**
+> * Short term memory: Conversation history {userMessage1: "Hello", AIMessage1: "Hi, how can I help?"},
+> * Supervisors and Agents: {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
+> * Previously completed, pending and failed tasks
+> * Self reflections & verifications
+
+then is prompted with [Language Agent Tree Search](https://github.com/langchain-ai/langgraph/blob/main/examples/lats/lats.ipynb): We combine GPT4 with Monte-Carlo Tree Search to reason what the next step should be taken is.
 
 3. **Select Supervisor:** After Director Supervisor predicts the next step, it is given the availability of other Supervisor agents it can use. It picks the most suitable supervisor to handle the next step.
 
 4. **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step.
 
-*5.**Evaluate & deliver** A final evaluation step using [Monte Carlo Tree search](https://github.com/langchain-ai/langgraph/blob/main/examples/lats/lats.ipynb) is run to determine what agent function is executed to try and further achieve the user's goal.
+5. **Evaluate & deliver** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
 ### Director Self reflect & Self verify:
 
