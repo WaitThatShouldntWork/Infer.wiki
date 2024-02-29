@@ -16,7 +16,7 @@ Alternatively, if you didn't know me well, you would ask things such as: "What g
 We believe knowledge graphs are the solution to the above issue; to understand the user's current profile and ask questions based on missing context needed to solve their issue.
 It can then also store conversations, context and new information as time goes on - always remaining contextually updated.
 
-### Why a graph?
+#### Why a graph?
 Graphs are great at this sort of task. They infer fast and they carry deep context with their edges.
 Most excitingly they also:
 1. Act as super-vector stores with Neo4j's cypher language, providing better performance vs cosine similarity methods.
@@ -24,5 +24,5 @@ Most excitingly they also:
 
 For a deeper dive I highly recommend the Neo4j [Going Meta](https://m.youtube.com/watch?v=9DxwgIKVSHY&t=2728s) YouTube series 
 
-## 2) Finding a path to production
+### 2) Finding a path to production
 Most agent architectures and research are great for proof of concepts but none are suitable for production environments. The multi-agent architecture we're proposing solves multiple production issues such as scalability, enablement of smaller models, explainability and modularisation.
