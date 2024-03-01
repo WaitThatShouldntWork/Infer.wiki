@@ -173,7 +173,10 @@ Quartermaster covers this with its key functions:
 > """
 
 # Inference Team
+To achieve a truly personal experience, like you would be dealing with a close friend, we need to be able to infer what the user wants, ask deep questions, predict the next steps and make recommendations. This is the responsibility of the Inference team. 
+
 ## Inference Supervisor
+Like other supervisors, takes the direction from Director supervisor and decides which agent is best for the task. 
 
 ## Next Best Question Agent
 Next best question agent has X functions:
@@ -227,16 +230,7 @@ This agent is equipped for conducting web research, scraping text, and handling 
 ## Synthesizer Agent: 
 The SynthesizerAgent is focused on synthesizing or combining information, supported by file reading and writing capabilities.
 
-
-
-
-
-### Memory Modules
-
-
-
-
-# Future ideas / backlog
+# Future ideas/backlog
 #### LongTermMemorySynthesiserAgent (LTMSA):
 We take inspiration from how the brain stores events using 'Sparse Representation': Individual memories are represented in the brain by small sets of neurons, spread across, rather than in local areas in the hippocampus. In graph terms, this means only storing 'essential' connections and relationships, rather than trying to link every piece of information with everything else, which is what will happen in the working memory.
 Our ambition is to represent each key concept or entity in the graph with a limited number of highly relevant connections, avoiding excessive interlinking that could dilute the significance of each connection.
