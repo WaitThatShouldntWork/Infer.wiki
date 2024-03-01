@@ -179,13 +179,13 @@ To achieve a truly personal experience, like you would be dealing with a close f
 Like other supervisors, takes the direction from Director supervisor and decides which agent is best for the task. 
 
 ## Next Best Question Agent
-Next best question agent has X functions:
+Next best question agent has 2 functions:
 1. Keeps a tab and updates the user intent confidence score each cycle to the director supervisor. It achieves this by carrying out an intent classification over the latest intent, and a separate classification over the conversation history so far. If the conversation history doesn't match with the content in the knowledge graph, it carries out (2).
 2. Writes in Cypher to query Neo4j, which gathers missing information needed from the graph and generates a list of questions to be answered. Pushes the number of questions to the front end to inform the user how many questions are remaining.
 
 Next Best Question Algorithm Contenders:
 * Plain and simple IFs on the graph edge.
-*[Deepminds AMIE] https://arxiv.org/pdf/2401.05654.pdf#:~:text=AMIE%20is%20a%20conversational%20medical,question%20answering%2C%20and%20summarization%20datasets.)
+* [Deepminds AMIE](https://arxiv.org/pdf/2401.05654.pdf#:~:text=AMIE%20is%20a%20conversational%20medical,question%20answering%2C%20and%20summarization%20datasets.)
 * [20 questions using graphs](https://arxiv.org/abs/1911.05161)
 * [Contextual bandits](https://www.researchgate.net/publication/351859684_Bandit_algorithms_to_personalize_educational_chatbots)
 
