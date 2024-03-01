@@ -5,7 +5,7 @@ Welcome to the InferGPT wiki!
 
 ## _Why_ InferGPT?
 For a couple of reasons:
-### 1) Language models struggle to personalise
+### 1. Language models struggle to personalise
 Language models are great a predicting the next token - as they are designed to. 
 The issue though, compared to humans, is when one human requests another, we very rarely just spew out a response.
 Instead, we usually ask a question back.
@@ -24,5 +24,7 @@ Most excitingly they also:
 
 For a deeper dive I highly recommend the Neo4j [Going Meta](https://m.youtube.com/watch?v=9DxwgIKVSHY&t=2728s) YouTube series 
 
-### 2) Finding a path to production
+### 2. Finding a path to production
 Most agent architectures and research are great for proof of concepts but none are suitable for production environments. The multi-agent architecture we're proposing solves multiple production issues such as scalability, enablement of smaller models, explainability and modularisation.
+
+### 3.
