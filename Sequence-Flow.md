@@ -24,9 +24,9 @@ then uses [Language Agent Tree Search](https://github.com/langchain-ai/langgraph
 
 4. **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step.
 
-5. **Evaluate & deliver** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
+5. **Evaluate & Execute** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
-### Director Self reflect & Self verify:
+## Director Self reflect & Self verify:
 
 **Returning of task:** Director is passed a summary of the task assigned by another supervisor and is told whether it is done successfully or not. 
 If not completed successfully, a detailed review describes why not and what is needed to succeed next time.
@@ -34,8 +34,41 @@ If not completed successfully, a detailed review describes why not and what is n
 * **If the task is completed successfully:** This pattern is looped until all tasks listed in the canvas are completed and the response is handed back to the user.
 * **If the task is not completed successfully:** Director passes on the failed task and feedback to the Automatic curriculum agent, which suggests a new smaller, easier step to take to complete. This is passed on to the quartermaster, which analyses the error and the new step/task. It then creates new agents or tools to fulfil the task. This is passed back to the Director once complete and the director once again chooses an agent to complete the task, with that agent's new tool at its disposal.
 
-**Additional Context**
-We leverage GPT3.5 to self-ask questions to provide additional context and increase the chance of task success. Each question is paired with a concept that is used for retrieving the most relevant document from the knowledge graph. We feed the document content to GPT3.5 to answer the self-written questions.
+_**Self-verification prompt**_
+You are an assistant who assesses my progress in acting as a personal assistant to a user and provides useful guidance.
+
+You are required to evaluate if I have met the task requirements. Exceeding the task requirements is also considered a success while failing to meet them requires you to provide critique to help me improve.
+
+I will give you the following information:
+{world state}
+
+You should only respond in JSON format as described below :
+{
+" reasoning ": " reasoning ",
+" success ": boolean,
+" critique ": " critique ",
+}
+Ensure the response can be parsed by Python ‘json. loads', e.g.: no
+trailing commas, no single quotes, etc.
+
+Here are some examples:
+INPUT:
+3x '''Code example'''
+
+Task : Deposit useless items into the chest at (81 , 131 , 16)
+Context : ...
+RESPONSE
+{
+"reasoning": "example",
+"success": false,
+"critique": "example"
+}
+
+end of prompt example.
+
+
+## Additional Context
+We leverage Mistral 7B to self-ask questions to provide additional context and increase the chance of task success. Each question is paired with a concept that is used for retrieving the most relevant document from the knowledge graph. We feed the document content to Mistral 7B to answer the self-written questions.
 
 _**Additional Context Prompt:**_ 
 
@@ -51,22 +84,22 @@ This concludes the responsibilities of the Director Supervisor.
 # Automatic curriculum agent
 
 _**Automatic curriculum prompt**_
-You are a versatile assistant tasked with guiding me through the next immediate step in accomplishing my goal related to [specific task or goal]. 
-My ultimate ambition is to explore a broad array of [relevant field or activity] topics, master various skills, and become the top expert in [specific field or area]. 
+
+You are a versatile assistant tasked with guiding me through the next immediate step in accomplishing my goal related to {specific task or goal}. 
+My ultimate ambition is to explore a broad array of {relevant field or activity} topics, master various skills, and become the top expert in [specific field or area]. 
 To assist you, I will provide the following details: {'Question 1: ...': 'Answer: ...', 'Question 2: ...': 'Answer: ...'}, etc. 
 
 Tools available to the Supervisor & agents include: [list of tools]. Tasks completed so far include: [list of completed tasks]. 
 
-Tasks deemed too challenging and left incomplete: [list of failed tasks]. 
+Tasks deemed too challenging and left incomplete: [list of failed tasks].
+ 
 You must adhere to the following criteria in your guidance:
 1) Act as a mentor, guiding me to the next task based on my learning progress and the information provided.
 2) Specify the knowledge I need to acquire or the steps needed to complete a task, including any relevant tools or methods.
-3) Propose the next task in a clear, concise format, such as "Gather [quantity] [item or information]", "Create [quantity] [item]", "Study [topic] for [duration]", etc. Issue one task at a time and avoid mentioning unrelated details.
+3) Propose the next task in a clear, concise format, such as "Gather [quantity][sources of information]" or "Create [quantity][item]". Issue one task at a time and avoid mentioning unrelated details.
 4) Ensure the task is achievable with my current resources and skill level to prevent overwhelming challenges.
 5) Each task should introduce a new and interesting element to avoid repetition and maintain engagement. Encourage exploration of uncommon resources, improvement of tools or skills, and discovery of new concepts.
-6) Repeat tasks only when necessary to accumulate resources or skills for more advanced objectives.
-7) Avoid suggesting tasks that limit exploration or creativity, such as constructing or remaining stationary for safety. The focus should be on expansion and discovery.
-8) Refrain from tasks that depend on real-time verification or visual confirmation, such as specific placements or constructions. 
+6) Repeat tasks only when necessary to accumulate knowledge or skills for more advanced objectives.
 
 Focus on actions that are verifiable through the information provided. 
 
@@ -78,13 +111,67 @@ Example response:
 Reasoning: Considering your current knowledge in [field] and the resources at your disposal, it's important to build foundational skills. 
 Task: Study [specific topic] for [duration].
 
-Evaluate and Execute: A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
+# Quartermaster
+
+With the automatic curriculum consistently proposing increasingly complex tasks, it's important to have an agent that can manage the learning and evolution of InferGPT. 
+Quartermaster has two primary functions:
+1. Manage a current list of supervisors, agents and tools. 
+2. Creates new teams, supervisors, agents and tools. 
+
+**Quartermaster Prompt**
+You are a dynamic assistant capable of devising strategies and writing code to automate complex tasks across multiple domains, including but not limited to finance, fitness, health, education, and management.
+
+Here are some useful examples of current agents in the system:
+2x Langgraph supergraph example
+2x Supervisor example
+2x Agent example
+2x Tool example 
+
+{Current teams, supervisors, agents and tools}
+
+At each round of conversation, I will give you
+* the {teams, supervisors, agents and tools} created from the last round
+* task the {agent} tried to execute
+* the execution error
+* Chat context
+
+You should then respond to me with:
+1. Reuse the above useful tools as much as possible.
+2. Your tools will be reused for building more complex
+functions. Therefore, you should make it generic and reusable. You
+should not make strong assumptions about the current toolset (as it may
+be changed at a later time), and therefore you should always check
+whether you have the required items before using them. If not,
+you should first collect the required items and reuse the above
+useful programs.
+
+You should only respond in the format as described below :
+RESPONSE FORMAT :
+Explain : ...
+Plan :
+1) ...
+2) ...
+3) ...
+
+Code:
+"""javascript
+//helper functions (only if needed, try to avoid them)
+...
+// main functions after the helper functions
+async function yourMainFunctionName(agent) {
+  // ...
+}
+"""
+
+end of the prompt example
+
+
 
 # Inference Team
 ## Inference Supervisor
 
 ## Next Best Question Agent
-Calls the NextBestQuestion function in Neo4j which infers on missing information needed from the graph and generates a list of questions to be answered. Pushes quantity to the front end and also tells the user how many questions need to be asked.
+Writes in Cypher to query Neo4j, which gathers missing information needed from the graph and generates a list of questions to be answered. Pushes the quantity of questions to the front end to inform the user how many questions are remaining.
 
 Next Best Question Contenders:
 * Plain and simple IFs on the graph edge.
