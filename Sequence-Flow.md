@@ -7,7 +7,9 @@ Inspired by the delocalised processing of the human brain: this agent is a centr
 > ## World state
 > * **Short term memory:** Conversation history {userMessage1: "Hello", AIMessage1: "Hi, how can I help?"},
 > * **Supervisors and Agents:** {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
+> * User intent confidence
 > * Previously completed, pending and failed tasks
+> * Task success criteria (primarily for benchmarks)
 > * Previous use of agents & tools
 > * User Goal context and nodes of uncertainty
 > * List of questions to ask to achieve confidence
@@ -66,7 +68,6 @@ _**Self-verification prompt**_
 
 > end of prompt example.
 
-
 ## Additional Context
 We leverage Mistral 7B to self-ask questions to provide additional context and increase the chance of task success. Each question is paired with a concept that is used for retrieving the most relevant document from the knowledge graph. We feed the document content to Mistral 7B to answer the self-written questions.
 
@@ -81,7 +82,13 @@ _**Additional Context Prompt:**_
 
 This concludes the responsibilities of the Director Supervisor.
 
-# Automatic curriculum agent
+# Automatic Curriculum Agent
+While language models can demonstrate high accuracy in specific domains, especially when fine-tuned, not everyone has access to specific datasets or the compute to tune their models. Additionally, if such models encounter a situation outside of that scope, they will fail.
+An automated curriculum agent (ACA) provides a scaffolded approach to open-ended discovery, presenting a series of challenges that are engaging yet attainable. This structure nurtures an inherent desire to learn and delve deeper, prompting agents to seek out new knowledge actively. 
+It also promotes the cultivation of versatile and adaptable approaches to problem-solving, equipping agents with the tools to tackle a broad array of challenges effectively.
+ACA harnesses the vast repository of knowledge inherent in GPT-4 to deliver a continuous sequence of tasks or challenges.
+
+The ACA works closely with the Director and Quartermaster to create new agents and tools to overcome gaps in its overall capability.
 
 _**Automatic curriculum prompt**_
 
@@ -165,23 +172,23 @@ Quartermaster covers this with its key functions:
 > }
 > """
 
-
 # Inference Team
 ## Inference Supervisor
 
 ## Next Best Question Agent
-Writes in Cypher to query Neo4j, which gathers missing information needed from the graph and generates a list of questions to be answered. Pushes the number of questions to the front end to inform the user how many questions are remaining.
+Next best question agent has X functions:
+1. Keeps a tab and updates the user intent confidence score each cycle to the director supervisor. It achieves this by carrying out an intent classification over the latest intent, and a separate classification over the conversation history so far. If the conversation history doesn't match with the content in the knowledge graph, it carries out (2).
+2. Writes in Cypher to query Neo4j, which gathers missing information needed from the graph and generates a list of questions to be answered. Pushes the number of questions to the front end to inform the user how many questions are remaining.
 
-Next Best Question Contenders:
+Next Best Question Algorithm Contenders:
 * Plain and simple IFs on the graph edge.
 *[Deepminds AMIE] https://arxiv.org/pdf/2401.05654.pdf#:~:text=AMIE%20is%20a%20conversational%20medical,question%20answering%2C%20and%20summarization%20datasets.)
 * [20 questions using graphs](https://arxiv.org/abs/1911.05161)
 * [Contextual bandits](https://www.researchgate.net/publication/351859684_Bandit_algorithms_to_personalize_educational_chatbots)
 
 # Memory Team
-### Memory Supervisor
 
-### Memory Agent:
+## Memory Agent:
 The Memory Agent reads and writes to the neo4j database using cypher language
 * conversation history
 * conversation summary once complete
@@ -191,17 +198,18 @@ The Memory Agent reads and writes to the neo4j database using cypher language
 * History of successful and failed tasks
 
 _**Memory Agent Prompt**_
-You are an assistant who is responsible for managing a knowledge graph database. Here are some examples using cypher to query the knowledge base
+> You are an assistant who is responsible for managing a knowledge graph database. Here are some examples using cypher to query the knowledge base
 
-I will give you the following information:{world state}
-{Task from director supervisor}
+> I will give you the following information:
+> * {world state}
+> * {Task from director supervisor}
 
-Here's some examples:
-INPUT:
-10x """Cypher examples"""
+> Here's some examples:
+> INPUT:
+> 10x good """Cypher examples"""
+> 10x bad """Cypher examples"""
 
-You should only response wit
-
+> Do only the things the director supervisor asks.
 
 
 # Task team
