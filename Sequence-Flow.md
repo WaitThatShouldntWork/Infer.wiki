@@ -1,6 +1,8 @@
 # Director Supervisor
 Inspired by the delocalised processing of the human brain: this agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
 
+**Process**
+
 1. User utterance sent to Director Supervisor
 2. **Predict next step:** For each iteration of the execution loop, Director starts by making an informed prediction about what the best next step should be. Director Supervisor begins the prediction by first reviewing the current ‘world state’:
 
