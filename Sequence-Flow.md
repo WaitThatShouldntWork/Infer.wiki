@@ -22,7 +22,7 @@ then uses [Language Agent Tree Search](https://github.com/langchain-ai/langgraph
 
 3. **Select Supervisor:** After Director Supervisor predicts the next step, it is given the availability of other Supervisor agents it can use. It picks the most suitable supervisor to handle the next step.
 
-4. **Summarise conversation history** based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step.
+4. **Summarise conversation history** Based on step 1 prediction and the supervisor director has picked, the complete chat history is "contextualised" - only the most relevant messages are used for the final evaluation step.
 
 5. **Evaluate & Execute** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
@@ -55,8 +55,8 @@ _**Self-verification prompt**_
 > INPUT:
 > 3x '''Code example'''
 
-> Task : Deposit useless items into the chest at (81 , 131 , 16)
-> Context : ...
+> Task: Create a financial plan. 
+> Context: ...
 > RESPONSE
 > {
 > "reasoning": "example",
@@ -112,21 +112,23 @@ _**Automatic curriculum prompt**_
 > Task: Study [specific topic] for [duration].
 
 # Quartermaster
-
-With the automatic curriculum consistently proposing increasingly complex tasks, it's important to have an agent that can manage the learning and evolution of InferGPT. 
-Quartermaster has two primary functions:
+With the automatic curriculum consistently proposing increasingly complex tasks, it's important to have an agent who can manage the learning and evolution of InferGPT. 
+Quartermaster covers this with its key functions:
 1. Manage a current list of supervisors, agents and tools. 
-2. Creates new teams, supervisors, agents and tools. 
+2. Creates new supervisors, agents and tools. 
+3. Only accepts new agents or tools into its repertoire if the task that originally failed succeeds. 
 
 **Quartermaster Prompt**
 > You are a dynamic assistant capable of devising strategies and writing code to automate complex tasks across multiple domains, including but not limited to finance, fitness, health, education, and management.
 
 > Here are some useful examples of current agents in the system:
-> 2x Langgraph supergraph example
-> 2x Supervisor example
-> 2x Agent example
-> 2x Tool example 
+> * 2x Langgraph supergraph example
+> * 2x Supervisor example
+> * 2x Agent example
+> * 2x Tool example 
 
+> The information given to you will be:
+> {World state}
 > {Current teams, supervisors, agents and tools}
 
 > At each round of conversation, I will give you
@@ -147,7 +149,7 @@ Quartermaster has two primary functions:
 
 > You should only respond in the format as described below :
 > RESPONSE FORMAT :
-> Explain : ...
+> Explain: ...
 > Plan :
 > 1) ...
 > 2) ...
@@ -168,7 +170,7 @@ Quartermaster has two primary functions:
 ## Inference Supervisor
 
 ## Next Best Question Agent
-Writes in Cypher to query Neo4j, which gathers missing information needed from the graph and generates a list of questions to be answered. Pushes the quantity of questions to the front end to inform the user how many questions are remaining.
+Writes in Cypher to query Neo4j, which gathers missing information needed from the graph and generates a list of questions to be answered. Pushes the number of questions to the front end to inform the user how many questions are remaining.
 
 Next Best Question Contenders:
 * Plain and simple IFs on the graph edge.
@@ -179,11 +181,28 @@ Next Best Question Contenders:
 # Memory Team
 ### Memory Supervisor
 
-### MemoryAgent:
-The WorkingMemory Agent Reads and Writes to the working memory:
-- conversation context
-- new web search information
-- new user information
+### Memory Agent:
+The Memory Agent reads and writes to the neo4j database using cypher language
+* conversation history
+* conversation summary once complete
+* new web search information (potentially stored with the date last sourced)
+* user information & goals
+* History of own goals
+* History of successful and failed tasks
+
+_**Memory Agent Prompt**_
+You are an assistant who is responsible for managing a knowledge graph database. Here are some examples using cypher to query the knowledge base
+
+I will give you the following information:{world state}
+{Task from director supervisor}
+
+Here's some examples:
+INPUT:
+10x """Cypher examples"""
+
+You should only response wit
+
+
 
 # Task team
 ## Task Supervisor
