@@ -169,8 +169,8 @@ The AI should be able to:
 * Neo4j Desktop or cloud
 
 ## 9. Out of Scope
-* Any data source integrations without user consent****
-* Actions beyond the agreed-upon user permissions****
+* Any data source integrations without user consent
+* Actions beyond the agreed-upon user permissions
 
 ## 10. Risks
 * Data breaches and privacy concerns
