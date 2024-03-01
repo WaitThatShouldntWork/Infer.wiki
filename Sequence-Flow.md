@@ -11,7 +11,7 @@ Inspired by the delocalised processing of the human brain: this agent is a centr
 > * **Supervisors and Agents:** {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
 > * User intent confidence
 > * Previously completed, pending and failed tasks
-> * Task success criteria (primarily for benchmarks)
+> * Task success criteria / failure feedback from environment(primarily for benchmarks)
 > * Previous use of agents & tools
 > * User Goal context and nodes of uncertainty
 > * List of questions to ask to achieve confidence
