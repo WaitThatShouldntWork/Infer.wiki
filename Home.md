@@ -4,7 +4,7 @@ Welcome to the InferGPT wiki!
 ![ArchitectureFlowOverview](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/ArchitectureFlowOverview.png)
 
 ## _Why_ InferGPT?
-For a couple of reasons:
+For three reasons:
 ### 1. Language models struggle to personalise
 Language models are great a predicting the next token - as they are designed to. 
 The issue though, compared to humans, is when one human requests another, we very rarely just spew out a response.
@@ -27,4 +27,5 @@ For a deeper dive I highly recommend the Neo4j [Going Meta](https://m.youtube.co
 ### 2. Finding a path to production
 Most agent architectures and research are great for proof of concepts but none are suitable for production environments. The multi-agent architecture we're proposing solves multiple production issues such as scalability, enablement of smaller models, explainability and modularisation.
 
-### 3.
+### 3. Current AI agents show no capability of reinforcement learning. 
+This is to say, they have no ability to learn, adapt or evolve to the environment. InferGPT proposes a solution to this problem.
