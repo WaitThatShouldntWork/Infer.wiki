@@ -29,6 +29,14 @@ More of the same & agent frameworks:
 * [AutoGen](https://github.com/microsoft/autogen)
 * [GPT Engineer](https://github.com/gpt-engineer-org/gpt-engineer)
 
+Reinforcement techniques:
+* Monte Carlo tree search
+* Let’s verify step by step
+* Q-Learning optimal policy
+* Self taught reasoner
+* Monte Carlo tree search 
+
+
 Recommend guides to get hands on & learn:
 [build your own genai app](https://neo4j.com/developer-blog/genai-app-how-to-build/)
 
