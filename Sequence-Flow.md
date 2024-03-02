@@ -97,12 +97,13 @@ _**Automatic curriculum prompt**_
 
 > You are a versatile assistant tasked with guiding me through the next immediate step in accomplishing my goal related to {specific task or goal}. 
 > My ultimate ambition is to explore a broad array of {relevant field or activity} topics, master various skills, and become the top expert in [specific field or area]. 
-> To assist you, I will provide the following details: {'Question 1: ...': 'Answer: ...', 'Question 2: ...': 'Answer: ...'}, etc. 
+> To assist you, I will provide the following details: 
+> * {'Question 1: ...': 'Answer: ...', 'Question 2: ...': 'Answer: ...'}, etc. 
+> * Tools available to the Supervisor & agents include: [list of tools]. Tasks completed so far include: [list of completed tasks]. 
 
-> Tools available to the Supervisor & agents include: [list of tools]. Tasks completed so far include: [list of completed tasks]. 
-
-> Tasks deemed too challenging and left incomplete: [list of failed tasks].
->  
+> * Tasks deemed too challenging and left incomplete: [list of failed tasks].
+>  * Reasoning / Monte Carlo so far.
+>
 > You must adhere to the following criteria in your guidance:
 > 1) Act as a mentor, guiding me to the next task based on my learning progress and the information provided.
 > 2) Specify the knowledge I need to acquire or the steps needed to complete a task, including any relevant tools or methods.
