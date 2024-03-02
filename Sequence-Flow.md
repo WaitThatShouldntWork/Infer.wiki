@@ -194,10 +194,10 @@ Next Best Question Algorithm Contenders:
 # Memory Team
 
 ## Memory Agent:
-The Memory Agent reads and writes to the neo4j database using cypher language
+The Memory Agent reads and writes to the neo4j database using cypher language:
 * conversation history
 * conversation summary once complete
-* new web search information (potentially stored with the date last sourced)
+* new information gathered from data agent, such as web search information or web scraping (potentially stored with the date last sourced)
 * user information & goals
 * History of own goals
 * History of successful and failed tasks
