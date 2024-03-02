@@ -226,13 +226,13 @@ As above, picks the most suitable agent.
 This agent is designed to perform various operations on CSV data, such as adding columns, filtering rows, joining by column, ordering columns, sorting by column, summing up column values, and writing files.
 
 ## Developer Agent:
-This agent seems to be focused on development-related tasks, including reading and writing files, and reading directories. It also has commented-out functions for running Pytest and initializing Poetry, indicating potential capabilities for Python development workflows.
+This agent is focused on development-related tasks, including reading and writing files and reading directories.
 
 ## Researcher Agent: 
 This agent is equipped for conducting web research, scraping text, and handling file operations (reading and writing files and reading directories).
 
 ## Synthesizer Agent: 
-The SynthesizerAgent is focused on synthesizing or combining information, supported by file reading and writing capabilities.
+The SynthesizerAgent is focused on synthesizing or combining information, supported by file reading and writing capabilities, including to local directories
 
 # Future ideas/backlog
 #### LongTermMemorySynthesiserAgent (LTMSA):
