@@ -178,6 +178,7 @@ The AI should be able to:
 * It becomes ASI /s
 
 ## 11. Future Enhancements
+* [Dynamic user interface:](https://x.com/steventey/status/1763702388559339856?s=20)
 * Local models / Ollama
 * QLoRa and [Self-learning LLMs](https://arxiv.org/pdf/2401.10020.pdf) when quartermaster creates new agent
 * Expansion of data sources
