@@ -37,6 +37,7 @@ then uses [Language Agent Tree Search](https://github.com/langchain-ai/langgraph
 5. **Evaluate & Execute** A final evaluation step is run to determine what agent function is executed to try and further achieve the user's goal.
 
 ## Director Self reflect & Self verify:
+As each task comes back as "complete" (as claimed by another agent), Director acts as a "judge" to verify the work to ensure that it adheres to the scope or task request. This proves especially effective for document retrieval tasks.  
 
 **Returning of task:** Director is passed a summary of the task assigned by another supervisor and is told whether it is done successfully or not. 
 If not completed successfully, a detailed review describes why not and what is needed to succeed next time.
