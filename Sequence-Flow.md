@@ -6,14 +6,15 @@
 Inspired by the delocalised processing of the human brain: this agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
 
 1. User utterance sent to Director Supervisor
-2. **Predict next step:** For each iteration of the execution loop, Director starts by making an informed prediction about what the best next step should be. Director Supervisor begins the prediction by first reviewing the current ‘world state’:
+2. **Predict next step:** For each iteration of the execution loop, Director starts by making an informed prediction about what the best next step should be. 
+Director Supervisor begins the prediction by first reviewing it's current state which consists of World, Goals and Memory:
 
 > ## World state
-> * **Short term memory:** Conversation history {userMessage1: "Hello", AIMessage1: "Hi, how can I help?"},
-> * **Supervisors and Agents:** {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
+> * Working memory: Conversation history
+> * Supervisors and Agents: {taskSupervisor: 'description: has a team of agents that execute tasks', financialAdvisorAgent: 'description: is an expert in helping the user with their finances'
 > * User intent confidence
 > * Previously completed, pending and failed tasks
-> * Task success criteria / failure feedback from environment(primarily for benchmarks)
+> * Failure feedback from the environment
 > * Previous use of agents & tools
 > * User Goal context and nodes of uncertainty
 > * List of questions to ask to achieve confidence
@@ -21,8 +22,11 @@ Inspired by the delocalised processing of the human brain: this agent is a centr
 
 > ### Goals
 > * Goal Required: Is a user goal required to be set to answer the question/user intent?
-> * Goal Check: The user already have clear goals that relate to the question in mind?
+> * Goal Check: Does the user already have clear goals related to the utterance?
 > * If Context Missing: Calls QuestionGenerator Agent to find missing context and generate actions or questions needed
+
+> ### Memory
+> * Context window capacity
 
 then uses [Language Agent Tree Search](https://github.com/langchain-ai/langgraph/blob/main/examples/lats/lats.ipynb). (We combine GPT4 with Monte-Carlo Tree Search to reason what the next step should be taken is.)
 
@@ -201,12 +205,12 @@ The Memory Agent reads and writes to the neo4j database using cypher language:
 * conversation history
 * conversation summary once complete
 * User preferences, goals, new facts given (which must be verified by web search) and learning personal info.
-* new information gathered from data agent, such as web search information or web scraping (potentially stored with the date last sourced)
+* New information gathered from data agent, such as web search information or web scraping (potentially stored with the date last sourced)
 * History of own goals
 * History of successful and failed tasks
 * Learnings it receives from summaries of failed tasks for future reference.
 
-**Inspiration: **
+**Inspiration:**
 * [MemGPT](https://research.memgpt.ai/)
 * [Teachable agents](https://microsoft.github.io/autogen/blog/2023/10/26/TeachableAgent/)
 
