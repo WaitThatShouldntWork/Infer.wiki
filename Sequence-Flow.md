@@ -200,10 +200,14 @@ Next Best Question Algorithm Contenders:
 The Memory Agent reads and writes to the neo4j database using cypher language:
 * conversation history
 * conversation summary once complete
+* User :preferences, goals, new facts given (which must be verified by web search) and learning personal info.
 * new information gathered from data agent, such as web search information or web scraping (potentially stored with the date last sourced)
-* user information & goals
 * History of own goals
 * History of successful and failed tasks
+* Learnings it receives from summaries of failed tasks for future reference.
+
+**inspiration**
+[[Teachable agents]](https://microsoft.github.io/autogen/blog/2023/10/26/TeachableAgent/)
 
 _**Memory Agent Prompt**_
 > You are an assistant who is responsible for managing a knowledge graph database. Here are some examples using cypher to query the knowledge base
