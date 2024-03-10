@@ -13,7 +13,7 @@ and especially [voyager](https://arxiv.org/pdf/2305.16291.pdf) paper for how Inf
 Initially start as a Financial assistant to keep the scope narrow, but keep in mind our approach should then work for any direction the user wishes to send InferGPT and therefore be general. 
 
 ### User story map
-User story map to be completed such as [example]](https://clickup.com/resources/software-teams/how-to-map-a-user-story)
+User story map to be completed such as [example](https://clickup.com/resources/software-teams/how-to-map-a-user-story)
 
 ### Test Hypothesis: 
 **To be completed.**
