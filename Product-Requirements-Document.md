@@ -5,12 +5,18 @@ The purpose of this document is to outline the product requirements for InferGPT
 ## 2. Product Overview
 InferGPT aims to be an AI that personalizes interactions based on the user's specific data, facilitating a seamless and intuitive experience. See repo readme and home wiki for more details.
 
-## 3. Target Demographic & Sector
-Initially start as a Financial assistant to keep the scope narrow, but keep in mind our approach should then work for any direction the user wishes to send InferGPT and therefore be general. 
-
 See: [graph ontology example](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/OntologyExample.png)
 
 and especially [voyager](https://arxiv.org/pdf/2305.16291.pdf) paper for how InferGPT can learn new skills in unfamiliar domains.
+
+## 3. Target Demographic & Sector
+Initially start as a Financial assistant to keep the scope narrow, but keep in mind our approach should then work for any direction the user wishes to send InferGPT and therefore be general. 
+
+### User story map
+User story map to be completed such as [example]](https://clickup.com/resources/software-teams/how-to-map-a-user-story)
+
+### Test Hypothesis: 
+**To be completed.**
 
 ## 4. Onboarding
 Get up to speed with current research and agent designs (in order of priority & insight):
