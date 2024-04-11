@@ -18,7 +18,7 @@ We can evaluate whether or not the system is effectively retaining long-term kno
 4. Repeat across all users, augment datasets through perturbing histories.
 
 
-Evaluating Inference Capability (EIC)
+# Evaluating Inference Capability (EIC)
 We can evaluate how effective InferGPT is at guess the next best question and how many questions it takes to come to a confident conclusion (ideas, WIP - 11/4/2024)
 
 ## Evaluation EIC - inference intelligence?
