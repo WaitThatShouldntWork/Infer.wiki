@@ -17,7 +17,7 @@ We can evaluate whether or not the system is effectively retaining long-term kno
 3. Initiate a new chat as dummy user 1 and submit adversarial examples that run counter to the stored history/wider context - i.e **ask questions or make statements that are not correct for this user and evaluate if the bot responded appropriately (what is appropriately?).**
 4. Repeat across all users, augment datasets through perturbing histories.
 
-#Chris B suggestion
+# Chris B suggestion
 ## Evaluation LTM3 - inference accuracy
 1. Define a dummy user persona
 2. Define a "correct" journey and quantity of questions
