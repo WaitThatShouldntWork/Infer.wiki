@@ -21,7 +21,7 @@ We can evaluate whether or not the system is effectively retaining long-term kno
 # Evaluating Inference Capability (EIC)
 We can evaluate how effective InferGPT is at guess the next best question and how many questions it takes to come to a confident conclusion (ideas, WIP - 11/4/2024)
 
-## Evaluation EIC - inference intelligence?
+## EIC1 - inference intelligence?
 1. Define a dummy user personas
 2. Define a "correct" journey and quantity of questions for each user
 3. Generate synthetic history for those users and interactions - with key pieces of information about that person missing.
