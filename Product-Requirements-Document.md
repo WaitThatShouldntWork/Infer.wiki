@@ -197,3 +197,11 @@ The AI should be able to:
 * Performance: Optimize response times for real-time interaction.
 * [Self Rewarding Language Models](https://arxiv.org/html/2401.10020v1)
 * Multi-agent performance [AI Agents is all you need](https://www.linkedin.com/feed/update/urn:li:activity:7161697771463380993?updateEntityUrn=urn%3Ali%3Afs_updateV2%3A%28urn%3Ali%3Aactivity%3A7161697771463380993%2CFEED_DETAIL%2CEMPTY%2CDEFAULT%2Cfalse%29&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BTUwCGdzZQ5SQXuq3YzxIHQ%3D%3D)
+
+### 11a. The case for for allowing AI to make mistakes & to be treated like colleagues - ramblings
+Pointing to Michaels point, building a perfectly robust system is impossible. (using the "3 tescos example"). In that instance, companies need to change their mindset that it's ok for the AI to come back to the user with uncertainty. "Which one of these 3 transactions is it?" - as this is what a human would do. Instead at the moment, especially in software engineering, we say to ourselves: "it would be an error to return all 3, so we cant do it". Additionally, in human enviroments, new staff undergo training and are expected to make mistakes, if allow the same room for AI, only on the condition that it can improve itself, this will be the path to generally capable systems. Sure we do this today, but usually through extensive engineer and testing and once done, the AI isn't given scope to adapt hereon. (The reason for this is simple - systems haven't been capable of such a thing, even viably, until now!) 
+
+The system therefore needs the ability to fail, get given feedback, iterate and improve. To achieve this, the system will need:
+* quartermaster
+* access to its OWN code.
+* long term & contextual memory
