@@ -205,3 +205,6 @@ The system therefore needs the ability to fail, get given feedback, iterate and 
 * quartermaster
 * access to its OWN code.
 * long term & contextual memory
+
+### 11b. Teach it the skills it needs
+https://github.com/OpenInterpreter/open-interpreter/blob/main/interpreter/core/computer/skills/skills.py
