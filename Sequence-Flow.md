@@ -1,6 +1,7 @@
 # High Level overview
 ![High-level sequence flow](https://github.com/WaitThatShouldntWork/InferGPT/raw/main/images/SequenceDiagram.png)
  
+[InferGPT current architecture](https://drive.google.com/file/d/17j7VboEzYGYGszDwB0fB49iXF65OMFdR/view)
 
 # Director Supervisor
 Inspired by the delocalised processing of the human brain: this agent is a central coordinating agent, responsible for managing the overall process, including chat interactions, predicting the best next steps, and finding the best agent for executing specific tasks.
